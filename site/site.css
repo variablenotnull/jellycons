@@ -88,6 +88,8 @@ dialog{border:0;border-radius:var(--r3);padding:0;width:min(920px,calc(100vw - 2
 .mock{background:var(--panel);border-radius:var(--r3);padding:28px;display:flex;flex-direction:column}.mh{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.mh b{font:600 26px Gabarito,sans-serif}.by{margin-left:auto;color:var(--soft);overflow-wrap:anywhere}.by strong{color:var(--ink)}#mitems{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:auto 0;padding-top:28px}#mitems jelly-object{width:100%}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;border-block:1px solid var(--line);padding-block:40px;max-width:var(--w)!important;padding-inline:0!important}.three>div{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start}.three p{color:var(--soft);margin:8px 0}
 #wall .head{margin-bottom:0}.lost{text-align:center;padding-block:72px}.lost h1{font-size:clamp(40px,5vw,64px);margin-top:24px}.lost .lead{margin:16px auto 28px}
+.btn.done,.btn.done:hover,.code button.done,#cmd.done{background:#157f4a;color:#fff}#cmd.done,html[data-mode] #cmd.done{border-color:#157f4a}#cmd.done :is(code,span){color:#fff}#cmd span{min-width:70px;text-align:right;white-space:nowrap}
+.done svg{display:inline-block;vertical-align:-2px;margin-right:5px}.done svg path{stroke-dasharray:16;animation:tick .25s ease-out}@keyframes tick{from{stroke-dashoffset:16}}
 #toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,8px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r2);font-weight:600;font-size:16px;z-index:20;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);width:max-content;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:1320px){.three{margin-inline:var(--gap)!important;width:auto}}
@@ -111,4 +113,4 @@ dialog{border:0;border-radius:var(--r3);padding:0;width:min(920px,calc(100vw - 2
 }
 @media(max-width:359px){.logo b{display:none}.three>div{grid-template-columns:56px 1fr;gap:12px}.three jelly-object{width:56px!important}}
 @media(max-height:500px) and (min-width:641px){[data-page=index] .hero{padding-top:8px}.top{position:static}.toc{top:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

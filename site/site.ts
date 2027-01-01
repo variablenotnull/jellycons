@@ -13,14 +13,28 @@ const make = (name: string, attrs: Record<string, string> = {}) => { const e = d
 const nice = (n: string) => (/^[a-z]{2}$/.test(n) ? J.title(n) : n)
 const paint = (code: string) => esc(code).replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="t">$2</span>').replace(/([\w-]+)=(&quot;.*?&quot;)/g, '<span class="a">$1</span>=<span class="v">$2</span>')
 let gone = 0
-function toast(t: string) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(gone); gone = window.setTimeout(() => e.classList.remove("on"), 1700) }
-async function copy(text: string) {
+// an open window covers the whole page, so the message has to sit inside it
+function toast(t: string) { const e = $("#toast"); ($("dialog[open]") || document.body).append(e); e.textContent = t; e.classList.add("on"); clearTimeout(gone); gone = window.setTimeout(() => e.classList.remove("on"), 1700) }
+// the button itself says that it worked: a tick and "Copied", then back to normal
+const undo = new WeakMap<HTMLElement, () => void>()
+function done(b: HTMLElement) {
+    const word = b.querySelector<HTMLElement>("span") || b
+    undo.get(b)?.()
+    const was = word.textContent!
+    word.style.minWidth = word.getBoundingClientRect().width + "px"
+    word.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.300 3.300L13 4.800"/></svg>Copied'
+    b.classList.add("done")
+    const e = $("#toast"); e.classList.remove("on"); e.textContent = ""; setTimeout(() => (e.textContent = "Copied")) // read out by screen readers
+    const back = () => { clearTimeout(t); word.textContent = was; word.style.minWidth = ""; b.classList.remove("done"); undo.delete(b) }, t = setTimeout(back, 2000)
+    undo.set(b, back)
+}
+async function copy(text: string, b: HTMLElement) {
     try { await navigator.clipboard.writeText(text) } catch {
         const a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0"; ($<HTMLDialogElement>("dialog[open]") || document.body).append(a); a.select()
         const ok = document.execCommand("copy"); a.remove()
         if (!ok) return toast("Copy is blocked here. Select the text instead.")
     }
-    toast("Copied"); dispatchEvent(new Event("copied"))
+    done(b); dispatchEvent(new Event("copied"))
 }
 // saving a file: a normal download on the website, the app's own save window in the preview
 const saver = PREVIEW ? Promise.resolve((window as any).claude?.use?.("downloads")).catch(() => null) : null
@@ -61,7 +75,7 @@ if (page === "index") {
     const next = () => { at = (at + 1) % picks.length; star.setAttribute("name", picks[at]); (star as El).press?.(0.5); clearTimeout(rest); if (!calm) rest = window.setTimeout(next, 3600) }
     if (!calm) rest = window.setTimeout(next, 3600)
     star.addEventListener("jelly-press", next)
-    $("#cmd").onclick = () => copy("npm i " + NPM)
+    $("#cmd").onclick = () => copy("npm i " + NPM, $("#cmd"))
     pile()
 }
 function reactions(list: [string, number][]) {
@@ -228,16 +242,16 @@ if (page === "library") {
         Framer: [() => framed || "Loading the component", "Make a new code file in Framer and paste. It starts with this object, and everything can be changed in the side panel."],
         Prompt: [() => `Add a soft 3D jelly "${J.title(now)}" icon to my page. Load ${home}jelly.js once with a script tag, then place ${tagOf()} where the icon should go. Keep it at 64px or larger. Full options: ${home}llms.txt`, "Paste this into your AI builder."],
     }
-    const show = () => { const text = CODE[tab][0](); if (tab === "Framer") $("#scode").textContent = text.length > 900 ? text.slice(0, 900) + "\n..." : text; else $("#scode").innerHTML = paint(text); $("#scode").parentElement!.scrollTop = 0; $("#snote").textContent = CODE[tab][1]; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.textContent === tab))) }
+    const show = () => { undo.get($("#scopy"))?.(); const text = CODE[tab][0](); if (tab === "Framer") $("#scode").textContent = text.length > 900 ? text.slice(0, 900) + "\n..." : text; else $("#scode").innerHTML = paint(text); $("#scode").parentElement!.scrollTop = 0; $("#snote").textContent = CODE[tab][1]; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.textContent === tab))) }
     for (const t in CODE) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = t; b.onclick = () => { tab = t; show(); if (t === "Framer" && !framed) frame() }; tabs.append(b) }
     function open(n: string) { now = n; big.setAttribute("name", n); dress(big, true); $("#sname").textContent = J.title(n); $("#sgroup").textContent = J.groups.find((g) => J.list(g).includes(n)) || ""; framed = ""; show(); if (tab === "Framer") frame(); if (!sheet.open) sheet.showModal() }
     sheet.onclick = (e) => { if (e.target === sheet) sheet.close() }
-    $("#scopy").onclick = () => (tab === "Framer" && !framed ? toast("Still loading") : copy(CODE[tab][0]()))
+    $("#scopy").onclick = () => (tab === "Framer" && !framed ? toast("Still loading") : copy(CODE[tab][0](), $("#scopy")))
     const png = async () => { const o = attrs(); if (/^[a-z]{2}$/.test(now)) o.shape = style.shape; const c = await J.picture(now, o, 2048); return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no()), "image/png")) }
     // the preview only offers saving once its host has allowed it
     if (PREVIEW) { $("#png").hidden = true; saver!.then((d) => ($("#png").hidden = !d)) }
     $("#png").onclick = async () => { try { await save(await png(), J.title(now).replace(/[^\w\u00c0-\u024f]+/g, "-").toLowerCase() + ".png") } catch { toast("The picture could not be made") } }
-    $("#img").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]); toast("Image copied") } catch { toast("This browser can't copy images") } }
+    $("#img").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]); done($("#img")) } catch { toast("This browser can't copy images") } }
 }
 
 // ---------- docs ----------
@@ -285,10 +299,10 @@ if (page === "docs") {
     people()
     reactions([["Like", 12], ["Heart", 48], ["TearsOfJoy", 9], ["Flame", 21], ["Popper", 5]])
     $("#framercopy").onpointerenter = () => { framerCode().catch(() => {}) }
-    $("#framercopy").onclick = async () => { try { copy(await framerCode()) } catch { toast("The Framer component could not load") } }
+    $("#framercopy").onclick = async () => { try { await copy(await framerCode(), $("#framercopy")) } catch { toast("The Framer component could not load") } }
     $("#opts").innerHTML = ([["name", "any object, country or code", "Which object to show"], ["seed, from", "any text, group names", "Picks an object from a text, always the same one"], ["size", "pixels", "Width and height. You can also use CSS"], ["look", "original, one, beam, contour, marble, prism, smoke", "The material"], ["color, color2, light", "any color", "Colors for every look except original"], ["shape", "waving, round, heart, block", "Shape of a flag"], ["softness, bounce", "0 to 1", "How easily it squashes and how long it wobbles"], ["stretch", "0 to 1.6", "How far it pulls"], ["tilt", "0 to 2", "How much it turns on hover"], ["shadow", "0 to 2", "Strength of the colored shadow"], ["float", "on or off", "Drifts gently when nobody touches it"], ["still", "on or off", "Turns off all interaction"], ["sound", "on or off", "A soft pop when pressed"], ["label", "text", "Name for screen readers"]] as string[][]).map(([a, b, c]) => `<tr><td>${a.split(", ").map((x) => `<code>${x}</code>`).join(" ")}</td><td>${b}</td><td>${c}</td></tr>`).join("")
     document.querySelectorAll<HTMLElement>("[data-icon]").forEach((e) => e.append(make(e.dataset.icon!, { still: "", shadow: "0.3" })))
-    document.querySelectorAll<HTMLElement>(".code button").forEach((b) => (b.onclick = () => copy(b.parentElement!.querySelector("code")!.textContent || "")))
+    document.querySelectorAll<HTMLElement>(".code button").forEach((b) => (b.onclick = () => copy(b.parentElement!.querySelector("code")!.textContent || "", b)))
     // asking an AI only works once the site has a real address
     const ask = $<HTMLAnchorElement>("#ask")
     if (preview && !SITE) ask.remove()
