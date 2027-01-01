@@ -1,11 +1,13 @@
 {
-  "name": "Jellybox",
-  "count": "561",
-  "npm": "jellybox",
+  "name": "Squishkit",
+  "npm": "squishkit",
+  "version": "0.1.0",
   "maker": "Darshan Lunagariya",
-  "github": "https://github.com/variablenotnull/jellybox",
+  "makerSite": "https://www.daarshan.com",
+  "github": "https://github.com/variablenotnull/squishkit",
+  "domain": "",
   "links": {
-    "coffee": "",
+    "coffee": "https://buymeacoffee.com/darshanlunagariya",
     "sponsor": "",
     "email": ""
   }

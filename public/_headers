@@ -1,5 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 /jelly.js
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
 /flags.webp
   Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.txt
+  Content-Type: text/plain; charset=utf-8

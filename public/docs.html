@@ -1,33 +1,35 @@
 <!doctype html>
-<html lang="en" data-npm="jellybox">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Docs | Jellybox</title>
-<meta name="description" content="Add jelly objects to plain HTML, React, Vue or Framer.">
-<meta property="og:title" content="Docs | Jellybox"><meta property="og:description" content="Add jelly objects to plain HTML, React, Vue or Framer."><meta property="og:image" content="og.png">
-<link rel="icon" href="icon.png">
-<script>{const h=document.documentElement;let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css">
+<title>Docs | Squishkit</title>
+<meta name="description" content="Add jelly objects to plain HTML, React, Vue, Next.js or Framer.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Squishkit"><meta property="og:title" content="Docs | Squishkit"><meta property="og:description" content="Add jelly objects to plain HTML, React, Vue, Next.js or Framer."><meta property="og:image" content="og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>{const h=document.documentElement;h.dataset.npm="squishkit";let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
+<link rel="stylesheet" href="site.css?v=988064ea">
 </head>
 <body data-page="docs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Jellybox home"><jelly-object name="PuffyHeart" size="34" still shadow="0.5"></jelly-object><b>Jellybox</b></a>
-  <nav aria-label="Main"><a href="library.html">Library</a><a href="docs.html" aria-current="page">Docs</a><a href="sponsor.html">Sponsor</a></nav>
-  <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="34" still shadow="0.5"></jelly-object></button>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Squishkit home"><jelly-object name="PuffyHeart" size="32" still shadow="0.4"></jelly-object><b>Squishkit</b></a>
+    <nav aria-label="Main"><a href="library.html">Library</a><a href="docs.html" aria-current="page">Docs</a><a href="sponsor.html">Sponsor</a></nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="28" still shadow="0.4"></jelly-object></button>
+  </div>
 </header>
-<main id="main" class="docs">
-<div class="cols">
+<main id="main" class="page-docs">
+<div class="wrap cols">
+  <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
   <div class="body">
     <h1>Docs</h1>
-    <p class="meta"><span><code>jellybox</code></span><span>561 objects</span><span>43 KB</span><span>no other libraries</span></p>
+    <p class="meta"><span><code>squishkit</code></span><span>561 objects</span><span>43 KB</span><span>no other libraries</span></p>
     <p class="lead">Soft 3D objects as a normal HTML tag. They tilt, squash, stretch and wobble on any website.</p>
-    <p>Which objects fit my site? <a id="ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
     <div class="shelf" id="shelf"></div>
-    <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist></div>
-    <p id="trynote" role="status"></p>
+    <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist><p id="trynote" role="status"></p></div>
     <div class="demo"><jelly-object id="trydemo" name="Rocket" size="150"></jelly-object></div>
     <div class="code"><pre><code id="trycode"></code></pre><button type="button">Copy</button></div>
 
@@ -45,16 +47,16 @@
     <h2 id="options" data-group="Customization">Options</h2>
     <h3>Size <small>default 120</small></h3>
     <p>Width and height in pixels. Keep detailed objects at 64 or larger.</p>
-    <div class="code"><pre><code data-code="size"></code></pre><button type="button">Copy</button></div><div class="demo left" id="sizedemo"></div>
+    <div class="code"><pre><code data-code="size"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="sizedemo"></div>
     <h3>Look <small>default "original"</small></h3>
     <p>Seven materials. <code>original</code> keeps the object's own colors, and <code>one</code> turns it into shades of a single color.</p>
-    <div class="code"><pre><code data-code="look"></code></pre><button type="button">Copy</button></div><div class="demo left" id="lookdemo"></div>
+    <div class="code"><pre><code data-code="look"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="lookdemo"></div>
     <h3>Colors <small>optional</small></h3>
     <p>Use <code>color</code>, <code>color2</code> and <code>light</code> with any look except <code>original</code>.</p>
-    <div class="code"><pre><code data-code="color"></code></pre><button type="button">Copy</button></div><div class="demo left" id="colordemo"></div>
+    <div class="code"><pre><code data-code="color"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="colordemo"></div>
     <h3>Flag shape <small>default "waving"</small></h3>
     <p>197 countries in four shapes. Round and heart cut off the corners of a flag.</p>
-    <div class="code"><pre><code data-code="shape"></code></pre><button type="button">Copy</button></div><div class="demo left" id="shapedemo"></div>
+    <div class="code"><pre><code data-code="shape"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="shapedemo"></div>
     <h3>Feel <small>optional</small></h3>
     <p>Move the sliders, then press and pull the donut.</p>
     <div class="demo feel"><jelly-object id="feeldemo" name="Donut" size="190"></jelly-object>
@@ -64,7 +66,7 @@
     <h2 id="interactions" data-group="Customization">Interactions</h2>
     <h3>Motion</h3>
     <p>Objects react to touch by default. Add <code>float</code> for a slow drift, <code>sound</code> for a soft pop, or <code>still</code> to switch everything off.</p>
-    <div class="code"><pre><code data-code="motion"></code></pre><button type="button">Copy</button></div><div class="demo left" id="motiondemo"></div>
+    <div class="code"><pre><code data-code="motion"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="motiondemo"></div>
     <h3>React to a press</h3>
     <p>Each object sends a <code>jelly-press</code> event when someone taps it. Pulling it doesn't count as a tap.</p>
     <div class="demo"><jelly-object id="eventdemo" name="Bell" size="130"></jelly-object><output id="eventout">Press the bell</output></div>
@@ -75,7 +77,7 @@
 
     <h2 id="avatars" data-group="Build with it">Avatars from a name</h2>
     <p>Give it <code>seed</code> instead of a name, such as a username or email. The same text always gets the same object, so nobody's avatar changes when your team grows. Two people can share an object.</p>
-    <div class="team"><header><span>Design team</span><div class="seg" id="from" role="group" aria-label="Choose avatars from"></div></header><ul id="people"></ul><form id="addform"><input id="addname" placeholder="Add a person" aria-label="Name of the person to add" autocomplete="off"><button>Add</button></form></div>
+    <div class="team"><header><span>Design team</span><div class="seg" id="from" role="group" aria-label="Choose avatars from"></div></header><ul id="people"></ul><form id="addform"><input id="addname" placeholder="Add a person" aria-label="Name of the person to add" autocomplete="off"><button class="btn">Add</button></form></div>
     <div class="code"><pre><code id="seedcode"></code></pre><button type="button">Copy</button></div>
 
     <h2 id="reactions-h" data-group="Build with it">Reaction buttons</h2>
@@ -90,8 +92,8 @@
     <ul class="files">
       <li><i data-icon="Lightning"></i><div><b>jelly.js</b><span>The tag and all objects except flag pictures</span></div><em>43 KB</em></li>
       <li><i data-icon="Flag"></i><div><b>flags.webp</b><span>All flags. Only loads when a page shows one</span></div><em>500 KB</em></li>
-      <li><i data-icon="Puzzle"></i><div><b><a href="JellyObject.tsx" download>JellyObject.tsx</a></b><span>A component for Framer</span></div><em>Framer</em></li>
-      <li><i data-icon="Robot"></i><div><b><a href="llms.txt">llms.txt</a></b><span>Short instructions for AI tools</span></div><em>text</em></li>
+      <li><i data-icon="Puzzle"></i><div><b><a href="#framer">JellyObject.tsx</a></b><span>A component for Framer</span></div><em>Framer</em></li>
+      <li><i data-icon="Robot"></i><div><b><a href="#ai">llms.txt</a></b><span>Short instructions for AI tools</span></div><em>text</em></li>
     </ul>
 
     <h2 id="react" data-group="Reference">React, Vue and others</h2>
@@ -101,7 +103,82 @@
     <div class="code"><pre><code data-code="vue"></code></pre><button type="button">Copy</button></div>
 
     <h2 id="framer" data-group="Reference">Framer</h2>
-    <p>Create a new code file and paste in the <a href="JellyObject.tsx" download>Framer component</a>. Every option shows up in the side panel.</p>
+    <p>Copy the component, make a new code file in Framer and paste it in. Every option shows up in the side panel.</p>
+    <div class="row"><button type="button" class="btn" id="framercopy">Copy Framer component</button></div>
+
+    <h2 id="ai" data-group="Reference">AI tools</h2>
+    <p>Paste this into Claude, ChatGPT, Cursor or v0 and it knows how to use Squishkit. It is also online as <a href="llms.txt">llms.txt</a>, and <a href="llms-full.txt">llms-full.txt</a> adds the name of every object. <a id="ask" target="_blank" rel="noopener">Ask ChatGPT which objects fit your site</a></p>
+    <div class="code tall"><pre><code># Squishkit
+
+> 561 soft 3D jelly icons, emojis and country flags for any website. Each one is a single HTML tag that tilts, squashes and wobbles when touched. No other libraries needed.
+
+## Install
+
+With npm: npm i squishkit
+
+React 18 or newer, including Next.js:
+
+    import { Jelly } from "squishkit/react"
+    &lt;Jelly name="Rocket" size={120} onPress={() => {}} />
+
+Vue, Svelte, Astro or plain JavaScript:
+
+    import "squishkit"
+    &lt;jelly-object name="Rocket" size="120">&lt;/jelly-object>
+
+Without npm, add this once per page and then use the same tag:
+
+    &lt;script src="https://YOUR-DOMAIN/jelly.js" defer>&lt;/script>
+
+## Options
+
+- name: object name, country name or two-letter country code
+- seed and from: use instead of name for avatars. seed is any text, from is a list of groups. The same text always gives the same object
+- size: pixels, default 120. Keep it at 64 or larger for detailed objects
+- look: original, one, beam, contour, marble, prism, smoke
+- color, color2, light: any CSS color. They work with every look except original
+- shape: waving, round, heart, block. Flags only
+- softness 0 to 1, bounce 0 to 1, stretch 0 to 1.6, tilt 0 to 2, shadow 0 to 2
+- float: drifts gently. sound: soft pop on press. still: no interaction, use it for decoration
+- label: text for screen readers
+
+## Events and functions
+
+- Event jelly-press fires on a tap. event.detail.name is the object name
+- element.press(0.6) squashes it from code
+- import { picture, groups, list, pick } from "squishkit". picture(name, options, size) returns a canvas you can save as PNG
+
+## Rules
+
+- Use names exactly as listed. A name that does not exist shows a star
+- Use a few per screen, not fifty. For many tiny icons, export PNG files instead
+- Put still on objects inside your own buttons, and call press() when the button is clicked
+- Do not add your own hover or bounce animation, it is built in
+
+## Groups
+
+- Essentials (27)
+- Tech (38)
+- Actions (17)
+- Nature (24)
+- Animals (49)
+- Fruits (33)
+- Food (13)
+- Travel (14)
+- Objects (25)
+- Faces (39)
+- Emoji (25)
+- Sports (29)
+- Hearts (31)
+- Flags (197)
+
+## Links
+
+- [Every object name](https://YOUR-DOMAIN/llms-full.txt)
+- [Library](https://YOUR-DOMAIN/library.html)
+- [Docs](https://YOUR-DOMAIN/docs.html)
+- [Source code](https://github.com/variablenotnull/squishkit)
+</code></pre><button type="button">Copy</button></div>
 
     <h2 id="csp" data-group="Reference">Strict security rules</h2>
     <p>If your site uses a Content Security Policy, allow these two things. No inline styles or scripts are needed. If you use the npm package with flags, also add <code>data:</code> to <code>img-src</code>.</p>
@@ -124,13 +201,18 @@
       <details><summary>Where do the flags come from?</summary><p>From flag-icons, an open source set with the MIT license.</p></details>
     </div>
   </div>
-  <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
 </div>
 
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://www.daarshan.com" target="_blank" rel="noopener">Darshan Lunagariya</a></p>
+    <nav aria-label="Footer"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a><a href="https://github.com/variablenotnull/squishkit" target="_blank" rel="noopener">GitHub</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="jelly.js"></script>
-<script src="site.js"></script>
+<script src="jelly.js?v=ec2b97b3"></script>
+<script src="site.js?v=974624de"></script>
 </body>
 </html>

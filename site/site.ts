@@ -3,10 +3,11 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySele
 const J = (window as any).Jelly as { groups: string[]; list: (g: string) => string[]; title: (n: string) => string; looks: string[]; shapes: string[]; find: (s: string) => string; picture: (n: string, o: Record<string, string>, size?: number) => Promise<HTMLCanvasElement> }
 const page = document.body.dataset.page, calm = matchMedia("(prefers-reduced-motion: reduce)").matches
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
-// in a preview the address is not the real one yet
-const preview = !/^https?:$/.test(location.protocol) || /claudeusercontent|claude\.ai|localhost|127\.0\.0\.1/.test(location.hostname)
+// set by the build. The preview copy runs inside claude.ai, where the address is not the real one
+declare const PREVIEW: boolean
+const preview = PREVIEW || !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
 const home = preview ? "https://your-site.com/" : new URL(".", location.href).href
-const NPM = document.documentElement.dataset.npm || "jellybox"
+const NPM = document.documentElement.dataset.npm || "jelly"
 const script = `<script src="${home}jelly.js" defer></script>`
 const make = (name: string, attrs: Record<string, string> = {}) => { const e = document.createElement("jelly-object") as El; for (const [k, v] of Object.entries({ name, ...attrs })) e.setAttribute(k, v); return e }
 const nice = (n: string) => (/^[a-z]{2}$/.test(n) ? J.title(n) : n)
@@ -19,8 +20,23 @@ async function copy(text: string) {
         const ok = document.execCommand("copy"); a.remove()
         if (!ok) return toast("Copy is blocked here. Select the text instead.")
     }
-    toast("Copied")
+    toast("Copied"); dispatchEvent(new Event("copied"))
 }
+// saving a file: a normal download on the website, the app's own save window in the preview
+const saver = PREVIEW ? Promise.resolve((window as any).claude?.use?.("downloads")).catch(() => null) : null
+async function save(data: Blob, filename: string) {
+    if (PREVIEW) {
+        const d = await saver
+        if (!d) return toast("Saving is not available in this preview")
+        try { await d.save({ filename, data }); toast("Saved") } catch (e: any) { if (e?.code !== "declined") toast("Could not save here. Try Copy image.") }
+        return
+    }
+    const a = document.createElement("a"), u = URL.createObjectURL(data)
+    a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); toast("Saved")
+}
+// the Framer component is long, so it only loads when someone asks for it
+let framer: Promise<string> | null = null
+const framerCode = () => (framer = framer || new Promise<string>((ok, no) => { const s = document.createElement("script"); s.src = "framer.js"; s.onload = () => ok((window as any).FRAMER); s.onerror = () => { framer = null; no() }; document.head.append(s) }))
 // ---------- theme ----------
 // The mode is our own attribute. Whatever surrounds the page can't change it once the visitor has chosen.
 const root = document.documentElement
@@ -33,41 +49,54 @@ $("#theme").addEventListener("click", () => { chosen = true; const m = root.data
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => { if (!chosen) setMode(e.matches ? "dark" : "light") })
 new MutationObserver(() => { const t = root.dataset.theme; if (!chosen && (t === "dark" || t === "light") && t !== root.dataset.mode) setMode(t) }).observe(root, { attributes: true, attributeFilter: ["data-theme"] })
 
+const SETS = [["#1F4BFF", "#5C8BFF", "#CFE2FF"], ["#E5263C", "#FF7A4D", "#FFE0B8"], ["#12935A", "#4FD08A", "#DDFFE0"], ["#6B3BFF", "#FF6FB5", "#FFE1F2"], ["#F08A00", "#FFC93C", "#FFF3C4"], ["#23283A", "#6F7C99", "#E6ECF7"]]
+const LOOK: Record<string, string> = { original: "Original", one: "One color", beam: "Beam", contour: "Contour", marble: "Marble", prism: "Prism", smoke: "Smoke" }
+const SETNAMES = ["Blue", "Red", "Green", "Violet", "Orange", "Slate"]
+const swatch = (c: string[]) => { const d = document.createElement("i"); d.style.background = `linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`; return d }
+
 // ---------- home ----------
 if (page === "index") {
-    const star = $("#star"), picks = ["Star", "HeartEyes", "Donut", "Rocket", "Cactus", "Panda", "Gamepad", "Strawberry", "Ghost", "Car", "Flower", "Basketball"]
-    let at = 0, rest = 0
-    const next = () => { at = (at + 1) % picks.length; star.setAttribute("name", picks[at]); (star as El).press?.(0.5); clearTimeout(rest); if (!calm) rest = window.setTimeout(next, 3600) }
-    if (!calm) rest = window.setTimeout(next, 3600)
-    star.addEventListener("jelly-press", next)
-const npm = $(".npm")
-    npm.onclick = () => copy(npm.querySelector("code")!.textContent!)
-    walk()
     pile()
-}
-// a jelly chick hops along the top of the button and turns around at each end
-function walk() {
-    const w = $("#walker") as El, join = $(".join")
-    let x = 30, dir = 1, rest = 0
-    const at = (px: number, y: number, flip = dir) => `translate(${px}px,${y}px) scaleX(${flip})`
-    const end = () => join.offsetWidth - 62
-    w.style.transform = at(x, 0)
-    const hop = (far = 15, high = 11) => {
-        if (calm) return
-        if (document.hidden) { rest = window.setTimeout(hop, 600); return }
-        if (x + far * dir > end() || x + far * dir < 14) { dir = -dir; w.press?.(0.2) }
-        const to = Math.max(14, Math.min(end(), x + far * dir)), a = w.animate([{ transform: at(x, 0) }, { transform: at((x + to) / 2, -high), easing: "ease-in" }, { transform: at(to, 0) }], { duration: 300 + high * 5, easing: "ease-out" })
-        x = to; w.style.transform = at(x, 0)
-        a.onfinish = () => { w.press?.(high > 20 ? 0.5 : 0.2); rest = window.setTimeout(hop, Math.random() < 0.14 ? 1500 : 190) }
+    // the install command in the visitor's own package manager
+    const PM: [string, string][] = [["npm", "npm i "], ["pnpm", "pnpm add "], ["yarn", "yarn add "], ["bun", "bun add "]], cmd = $("#cmd"), line = cmd.querySelector("code")!
+    const choose = (i: number) => { line.textContent = PM[i][1] + NPM; cmd.setAttribute("aria-label", "Copy " + line.textContent); document.querySelectorAll(".pm button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i))) }
+    PM.forEach(([t], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => choose(i); $(".pm").append(b) })
+    choose(0); cmd.onclick = () => copy(line.textContent!)
+    // groups
+    const FACE: Record<string, string> = { Essentials: "Bell", Tech: "Headphones", Actions: "Like", Nature: "Cactus", Animals: "Fox", Fruits: "Strawberry", Food: "Burger", Travel: "AirBalloon", Objects: "Palette", Faces: "Wink", Emoji: "Pumpkin", Sports: "BoxingGlove", Hearts: "FireHeart", Flags: "Canada" }
+    for (const g of J.groups) { const a = document.createElement("a"), n = document.createElement("small"); a.href = "library.html#" + g.toLowerCase(); n.textContent = String(J.list(g).length); a.append(make(J.find(FACE[g] || J.list(g)[0]), { still: "", shadow: "0.4", tabindex: "-1" }), g, n); $("#kinds").append(a) }
+    const all = document.createElement("a"); all.className = "all"; all.href = "library.html"; all.textContent = "See everything"; $("#kinds").append(all)
+    // rating
+    const SAY: [string, string][] = [["Angry", "Sorry to hear that"], ["Sad", "We can do better"], ["Neutral", "Thanks for being honest"], ["Smile", "Glad you liked it"], ["HeartEyes", "Come back soon"]]
+    for (const [n, t] of SAY) { const b = document.createElement("button"), o = make(n, { still: "", shadow: "0.4" }); b.type = "button"; b.setAttribute("aria-label", J.title(n)); b.setAttribute("aria-pressed", "false"); b.append(o); b.onclick = () => { document.querySelectorAll("#faces button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); $("#felt").textContent = t; o.press?.(0.6) }; $("#faces").append(b) }
+    reactions([["Like", 12], ["Heart", 8], ["Popper", 3]])
+    // materials
+    const ABOUT: Record<string, string> = { original: "As drawn", one: "Shades of one color", beam: "A band of light", contour: "Map lines", marble: "Stone pattern", prism: "Cut glass", smoke: "Slow haze" }
+    let look = "marble", set = 1
+    const show = () => {
+        const c = SETS[set], o: Record<string, string> = {}; if (look !== "original") { o.look = look; o.color = c[0]; if (look !== "one") { o.color2 = c[1]; o.light = c[2] } }
+        for (const k of ["look", "color", "color2", "light"]) o[k] ? $("#mbig").setAttribute(k, o[k]) : $("#mbig").removeAttribute(k)
+        $("#mcode").innerHTML = paint(`<jelly-object name="${J.title("PuffyHeart")}"${look === "original" ? "" : ` look="${look}"`}${o.color ? ["color", "color2", "light"].filter((k) => o[k]).map((k) => `\n  ${k}="${o[k]}"`).join("") : ""}></jelly-object>`)
+        document.querySelectorAll<HTMLElement>("#mlooks button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === look))); document.querySelectorAll("#mcolors button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === set && look !== "original"))); $("#mcolors").toggleAttribute("data-off", look === "original")
     }
-    if (!calm) rest = window.setTimeout(hop, 900)
-    w.addEventListener("jelly-press", () => { clearTimeout(rest); w.getAnimations().forEach((a) => { a.onfinish = null; a.cancel() }); hop(46, 46) })
+    for (const l of J.looks) { const b = document.createElement("button"), t = document.createElement("span"); b.type = "button"; b.dataset.look = l; t.textContent = ABOUT[l]; b.append(LOOK[l], t); b.onclick = () => { look = l; show() }; $("#mlooks").append(b) }
+    SETS.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", SETNAMES[i]); b.title = SETNAMES[i]; b.append(swatch(c)); b.onclick = () => { set = i; if (look === "original") look = "one"; show() }; $("#mcolors").append(b) })
+    show()
+    $(".mside .code button").onclick = () => copy($("#mcode").textContent!)
+}
+function reactions(list: [string, number][]) {
+    for (const [n, c] of list) {
+        const b = document.createElement("button"), t = document.createElement("span"), o = make(n, { still: "", shadow: "0.4" }); let on = false
+        b.type = "button"; b.setAttribute("aria-label", J.title(n)); b.setAttribute("aria-pressed", "false"); t.textContent = String(c); b.append(o, t)
+        b.onclick = () => { on = !on; t.textContent = String(c + (on ? 1 : 0)); b.setAttribute("aria-pressed", String(on)); o.press?.(0.6) }
+        $("#reactions").append(b)
+    }
 }
 function pile() {
-    const box = $("#pile"), names = ["Smile", "PuffyHeart", "Star", "Melon", "SoccerBall", "Panda", "Cactus", "Mail", "Cool", "Donut", "Rocket", "Fox", "Camera", "Cherry", "ca", "Flower", "Gamepad", "Skull", "Car", "Kiwi", "FireHeart", "Cloud", "in", "Basketball", "Frog", "Diamond", "Burger", "Robot", "jp", "Headphones", "Strawberry", "Bell", "Octopus", "br", "Sunflower", "Pumpkin", "HeartEyes", "EightBall", "Butterfly"].filter((n) => J.find(n) !== "Star" || n === "Star")
+    const box = $("#pile"), names = ["Smile", "PuffyHeart", "Star", "Melon", "SoccerBall", "Panda", "Cactus", "Mail", "Cool", "Donut", "Rocket", "Fox", "Camera", "Cherry", "ca", "Flower", "Gamepad", "Skull", "Car", "Kiwi", "FireHeart", "Cloud", "in", "Basketball", "Frog", "Diamond", "Burger", "Robot", "jp", "Headphones", "Strawberry", "Bell", "Octopus", "br", "Sunflower", "Pumpkin", "HeartEyes", "EightBall", "Butterfly", "Avocado", "Lemon", "Lightning", "Penguin"].filter((n) => J.find(n) !== "Star" || n === "Star")
     interface Body { e: El; x: number; y: number; vx: number; vy: number; a: number; w: number; r: number; size: number; sq: number; sv: number; dir: number; held: boolean }
-    let W = innerWidth, H = box.clientHeight, all: Body[] = [], raf = 0, last = 0, quiet = 0
-    const count = () => Math.round(Math.max(24, Math.min(names.length, W / 38))), unit = () => Math.max(76, Math.min(122, W * 0.082))
+    let W = box.clientWidth, H = box.clientHeight, all: Body[] = [], raf = 0, last = 0, quiet = 0
+    const unit = () => Math.max(78, Math.min(140, Math.sqrt(W * H) * 0.19)), count = () => Math.round(Math.max(10, Math.min(names.length, (W * H * 0.62) / (unit() * unit() * 0.58))))
     const build = () => {
         box.textContent = ""; all = []
         const n = count(), base = unit()
@@ -132,38 +161,39 @@ function pile() {
     // a passing cursor nudges the pile
     addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse" || calm || e.buttons) return
-        for (const b of all) { const d = Math.hypot(b.x - e.clientX, b.y - e.clientY); if (d < b.r * 1.1) { b.vx += Math.max(-26, Math.min(26, e.movementX)) * 1.3; b.vy += Math.max(-26, Math.min(8, e.movementY)) * 1.3; wake() } }
+        const at = box.getBoundingClientRect(); if (e.clientX < at.left || e.clientX > at.right || e.clientY > at.bottom || e.clientY < at.top) return
+        for (const b of all) { const d = Math.hypot(b.x - e.clientX + at.left, b.y - e.clientY + at.top); if (d < b.r * 1.1) { b.vx += Math.max(-26, Math.min(26, e.movementX)) * 1.3; b.vy += Math.max(-26, Math.min(8, e.movementY)) * 1.3; wake() } }
     })
     let wait = 0
-    new ResizeObserver(() => { const w = innerWidth, h = box.clientHeight; if (w === W && h === H) return; clearTimeout(wait); wait = window.setTimeout(() => { const was = count(); W = w; H = h; if (count() !== was) build(); else wake() }, 180) }).observe(box)
+    new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (w === W && h === H) return; clearTimeout(wait); wait = window.setTimeout(() => { const was = count(); W = w; H = h; if (count() !== was) build(); else wake() }, 180) }).observe(box)
     document.addEventListener("visibilitychange", wake)
     build()
+    // copying the command makes everything in the tray jump
+    addEventListener("copied", () => { if (calm) return; for (const b of all) { b.vy -= 380 + Math.random() * 480; b.vx += (Math.random() - 0.5) * 300 } wake() })
     ;(window as any).__pile = (skip = 0) => { for (let i = 0; i < skip * 120; i++) step(1 / 120); if (skip) place(); return all.map((b) => [b.x, b.y, b.r]) }
 }
 
 // ---------- contents list that follows the scroll ----------
-function contents(items: [string, string, string?][]) {
-    const box = $("#toc"), links = new Map<string, HTMLAnchorElement>(), groups = new Map<string, HTMLElement>()
+function contents(items: [string, string, string?, number?][]) {
+    const box = $("#toc"), links = new Map<string, HTMLAnchorElement>()
+    let was = ""
     box.textContent = ""
-    for (const [id, t, g] of items) {
-        const a = document.createElement("a"); a.href = "#" + id; a.textContent = t; links.set(id, a)
-        if (!g) { box.append(a); continue }
-        if (!groups.has(g)) { const d = document.createElement("details"), m = document.createElement("summary"); d.open = true; m.textContent = g; d.append(m); box.append(d); groups.set(g, d) }
-        groups.get(g)!.append(a)
+    for (const [id, t, g, n] of items) {
+        if (g && g !== was) { const h = document.createElement("h2"); h.textContent = was = g; box.append(h) }
+        const a = document.createElement("a"); a.href = "#" + id; a.textContent = t; links.set(id, a); box.append(a)
+        if (n) { const c = document.createElement("small"); c.textContent = String(n); a.append(c) }
     }
-    const mark = () => { let on = items[0]?.[0]; for (const [id] of items) { const e = document.getElementById(id); if (e && !e.hidden && e.getBoundingClientRect().top < 180) on = id } if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) on = items[items.length - 1][0]; links.forEach((a, id) => a.classList.toggle("on", id === on)) }
+    let lit = ""
+    const mark = () => { let on = items[0]?.[0]; for (const [id] of items) { const e = document.getElementById(id); if (e && !e.hidden && e.getBoundingClientRect().top < 180) on = id } if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) on = items[items.length - 1][0]; if (on === lit) return; lit = on; links.forEach((a, id) => a.classList.toggle("on", id === on)); const a = links.get(on)!; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: calm ? "auto" : "smooth" }) }
     addEventListener("scroll", mark, { passive: true }); mark()
 }
-const SETS = [["#1F4BFF", "#5C8BFF", "#CFE2FF"], ["#E5263C", "#FF7A4D", "#FFE0B8"], ["#12935A", "#4FD08A", "#DDFFE0"], ["#6B3BFF", "#FF6FB5", "#FFE1F2"], ["#F08A00", "#FFC93C", "#FFF3C4"], ["#23283A", "#6F7C99", "#E6ECF7"]]
-const LOOK: Record<string, string> = { original: "Original", one: "One color", beam: "Beam", contour: "Contour", marble: "Marble", prism: "Prism", smoke: "Smoke" }
-
 // ---------- library ----------
 if (page === "library") {
     const style = { look: "original", set: 0, shape: "waving" }
     const attrs = () => { const c = SETS[style.set], o: Record<string, string> = {}; if (style.look !== "original") { o.look = style.look; o.color = c[0]; if (style.look !== "one") { o.color2 = c[1]; o.light = c[2] } } return o }
     const dress = (e: HTMLElement, flag: boolean) => { const o = attrs(); for (const k of ["look", "color", "color2", "light"]) o[k] ? e.setAttribute(k, o[k]) : e.removeAttribute(k); if (flag) e.setAttribute("shape", style.shape) }
     const items: { n: string; li: HTMLElement; e: HTMLElement; flag: boolean }[] = [], box = $("#groups")
-    box.textContent = ""; $("#ngroups").textContent = String(J.groups.length)
+    box.textContent = ""; 
     for (const g of J.groups) {
         const s = document.createElement("section"), ul = document.createElement("ul"), list = J.list(g)
         s.id = g.toLowerCase(); s.innerHTML = `<h2>${g} <small>${list.length}</small></h2>`
@@ -174,7 +204,8 @@ if (page === "library") {
         }
         s.append(ul); box.append(s)
     }
-    contents(J.groups.map((g) => [g.toLowerCase(), g]))
+    contents(J.groups.map((g) => [g.toLowerCase(), g, undefined, J.list(g).length]))
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
     const find = $<HTMLInputElement>("#find")
     find.oninput = () => {
         const q = find.value.trim().toLowerCase()
@@ -186,7 +217,7 @@ if (page === "library") {
     const looks = $("#looks"), sets = $("#sets"), cuts = $("#cuts")
     const button = (to: HTMLElement, t: string, pick: () => void) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", t); b.onclick = () => { pick(); update() }; to.append(b); return b }
     const lb = J.looks.map((l) => { const b = button(looks, LOOK[l], () => (style.look = l)); b.append(make("PuffyHeart", { size: "34", still: "", quiet: "", shadow: "0.3", look: l, color: l === "one" ? "#1F4BFF" : "#1F4BFF" }), LOOK[l]); return [l, b] as const })
-    const sb = SETS.map((c, i) => { const b = button(sets, "Color set " + (i + 1), () => (style.set = i)), d = document.createElement("i"); d.style.background = `linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`; b.append(d); return b })
+    const sb = SETS.map((c, i) => { const b = button(sets, SETNAMES[i], () => (style.set = i)); b.append(swatch(c)); return b })
     const cb = J.shapes.map((s) => { const t = s[0].toUpperCase() + s.slice(1), b = button(cuts, t + " flags", () => (style.shape = s)); b.append(t); return [s, b] as const })
     const update = () => {
         lb.forEach(([l, b]) => b.setAttribute("aria-pressed", String(l === style.look))); sb.forEach((b, i) => b.setAttribute("aria-pressed", String(i === style.set))); cb.forEach(([s, b]) => b.setAttribute("aria-pressed", String(s === style.shape)))
@@ -198,22 +229,34 @@ if (page === "library") {
     $("#dice").onclick = () => { ($("#dice jelly-object") as El).press?.(0.6); const was = style.look + style.set; do { style.look = J.looks[1 + Math.floor(Math.random() * 6)]; style.set = Math.floor(Math.random() * SETS.length) } while (was === style.look + style.set); update() }
     // the sheet with code
     const sheet = $<HTMLDialogElement>("#sheet"), big = $("#big"), tabs = $("#tabs")
-    let now = "Star", tab = "HTML"
+    let now = "Star", tab = "HTML", framed = ""
+    const frame = async () => {
+        framed = ""
+        let c: string; const n = now
+        try { c = await framerCode() } catch { return toast("The Framer component could not load") }
+        if (n !== now) return
+        const g = J.groups.find((x) => J.list(x).includes(n))!, a = attrs()
+        framed = c.replace('options: GROUPS, defaultValue: "Essentials"', `options: GROUPS, defaultValue: "${g}"`).replace('defaultValue: g === "Flags" ? "ca" : inGroup(g)[0]', `defaultValue: g === "${g}" ? "${n}" : g === "Flags" ? "ca" : inGroup(g)[0]`)
+        if (a.look) framed = framed.replace('defaultValue: "original" }', `defaultValue: "${a.look}" }`).replace('title: "Color", defaultValue: "#1F4BFF"', `title: "Color", defaultValue: "${a.color}"`).replace('title: "Color 2", defaultValue: "#5C8BFF"', `title: "Color 2", defaultValue: "${a.color2 || "#5C8BFF"}"`).replace('title: "Light", defaultValue: "#CFE2FF"', `title: "Light", defaultValue: "${a.light || "#CFE2FF"}"`)
+        if (g === "Flags") framed = framed.replace('"Block"], defaultValue: "waving"', `"Block"], defaultValue: "${style.shape}"`)
+        if (tab === "Framer") show()
+    }
     const tagOf = () => { const o: Record<string, string> = { name: nice(now), size: "120", ...attrs() }; if (/^[a-z]{2}$/.test(now) && style.shape !== "waving") o.shape = style.shape; return `<jelly-object ${Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(" ")}></jelly-object>` }
     const CODE: Record<string, [() => string, string]> = {
         HTML: [() => `${script}\n\n${tagOf()}`, "Add the script once per page, then use the tag anywhere."],
         React: [() => `npm i ${NPM}\n\nimport { Jelly } from "${NPM}/react"\n\n${tagOf().replace("jelly-object", "Jelly").replace("></jelly-object>", " />")}`, "Works in React 18 and newer, including Next.js."],
-        Framer: [() => `1. Get the file: ${home}JellyObject.tsx\n2. In Framer, create a code file and paste it in\n3. Choose the group and then "${J.title(now)}"`, "You can change the style, colors and softness in Framer's side panel."],
+        Framer: [() => framed || "Loading the component", "Make a new code file in Framer and paste. It starts with this object, and everything can be changed in the side panel."],
         Prompt: [() => `Add a soft 3D jelly "${J.title(now)}" icon to my page. Load ${home}jelly.js once with a script tag, then place ${tagOf()} where the icon should go. Keep it at 64px or larger. Full options: ${home}llms.txt`, "Paste this into your AI builder."],
     }
-    const show = () => { $("#scode").innerHTML = paint(CODE[tab][0]()); $("#snote").textContent = CODE[tab][1]; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.textContent === tab))) }
-    for (const t in CODE) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = t; b.onclick = () => { tab = t; show() }; tabs.append(b) }
-    function open(n: string) { now = n; big.setAttribute("name", n); dress(big, true); $("#sname").textContent = J.title(n); $("#sgroup").textContent = J.groups.find((g) => J.list(g).includes(n)) || ""; show(); if (!sheet.open) sheet.showModal() }
+    const show = () => { const text = CODE[tab][0](); if (tab === "Framer") $("#scode").textContent = text.length > 900 ? text.slice(0, 900) + "\n..." : text; else $("#scode").innerHTML = paint(text); $("#scode").parentElement!.scrollTop = 0; $("#snote").textContent = CODE[tab][1]; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.textContent === tab))) }
+    for (const t in CODE) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = t; b.onclick = () => { tab = t; show(); if (t === "Framer" && !framed) frame() }; tabs.append(b) }
+    function open(n: string) { now = n; big.setAttribute("name", n); dress(big, true); $("#sname").textContent = J.title(n); $("#sgroup").textContent = J.groups.find((g) => J.list(g).includes(n)) || ""; framed = ""; show(); if (tab === "Framer") frame(); if (!sheet.open) sheet.showModal() }
     sheet.onclick = (e) => { if (e.target === sheet) sheet.close() }
-    $("#scopy").onclick = () => copy(CODE[tab][0]())
+    $("#scopy").onclick = () => (tab === "Framer" && !framed ? toast("Still loading") : copy(CODE[tab][0]()))
     const png = async () => { const o = attrs(); if (/^[a-z]{2}$/.test(now)) o.shape = style.shape; const c = await J.picture(now, o, 1200); return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no()), "image/png")) }
-    $("#png").hidden = /claudeusercontent|claude\.ai/.test(location.hostname) // previews block downloads
-    $("#png").onclick = async () => { const a = document.createElement("a"), u = URL.createObjectURL(await png()); a.href = u; a.download = J.title(now).replace(/\W+/g, "-").toLowerCase() + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast("PNG saved") }
+    // the preview only offers saving once its host has allowed it
+    if (PREVIEW) { $("#png").hidden = true; saver!.then((d) => ($("#png").hidden = !d)) }
+    $("#png").onclick = async () => { try { await save(await png(), J.title(now).replace(/[^\w\u00c0-\u024f]+/g, "-").toLowerCase() + ".png") } catch { toast("The picture could not be made") } }
     $("#img").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]); toast("Image copied") } catch { toast("This browser can't copy images") } }
 }
 
@@ -260,19 +303,15 @@ if (page === "docs") {
     for (const g of ["Animals", "Fruits", "Faces", "Food"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = g; b.onclick = () => { from = g; people() }; $("#from").append(b) }
     $("#addform").onsubmit = (e) => { e.preventDefault(); const i = $<HTMLInputElement>("#addname"), v = i.value.trim().slice(0, 40); if (!v) return i.focus(); team.push([v, "Guest"]); if (team.length > 6) team.splice(3, 1); i.value = ""; people() }
     people()
-    // reactions
-    for (const [n, c] of [["Like", 12], ["Heart", 48], ["TearsOfJoy", 9], ["Flame", 21], ["Popper", 5]] as [string, number][]) {
-        const b = document.createElement("button"), t = document.createElement("span"), o = make(n, { still: "", shadow: "0.4" }); let on = false
-        b.type = "button"; b.setAttribute("aria-label", J.title(n)); b.setAttribute("aria-pressed", "false"); t.textContent = String(c); b.append(o, t)
-        b.onclick = () => { on = !on; t.textContent = String(c + (on ? 1 : 0)); b.setAttribute("aria-pressed", String(on)); o.press?.(0.6) }
-        $("#reactions").append(b)
-    }
+    reactions([["Like", 12], ["Heart", 48], ["TearsOfJoy", 9], ["Flame", 21], ["Popper", 5]])
+    $("#framercopy").onpointerenter = () => { framerCode().catch(() => {}) }
+    $("#framercopy").onclick = async () => { try { copy(await framerCode()) } catch { toast("The Framer component could not load") } }
     $("#opts").innerHTML = ([["name", "any object, country or code", "Which object to show"], ["seed, from", "any text, group names", "Picks an object from a text, always the same one"], ["size", "pixels", "Width and height. You can also use CSS"], ["look", "original, one, beam, contour, marble, prism, smoke", "The material"], ["color, color2, light", "any color", "Colors for every look except original"], ["shape", "waving, round, heart, block", "Shape of a flag"], ["softness, bounce", "0 to 1", "How easily it squashes and how long it wobbles"], ["stretch", "0 to 1.6", "How far it pulls"], ["tilt", "0 to 2", "How much it turns on hover"], ["shadow", "0 to 2", "Strength of the colored shadow"], ["float", "on or off", "Drifts gently when nobody touches it"], ["still", "on or off", "Turns off all interaction"], ["sound", "on or off", "A soft pop when pressed"], ["label", "text", "Name for screen readers"]] as string[][]).map(([a, b, c]) => `<tr><td>${a.split(", ").map((x) => `<code>${x}</code>`).join(" ")}</td><td>${b}</td><td>${c}</td></tr>`).join("")
     document.querySelectorAll<HTMLElement>("[data-icon]").forEach((e) => e.append(make(e.dataset.icon!, { still: "", shadow: "0.3" })))
     document.querySelectorAll<HTMLElement>(".code button").forEach((b) => (b.onclick = () => copy(b.parentElement!.querySelector("code")!.textContent || "")))
     // asking an AI only works once the site has a real address
     const ask = $<HTMLAnchorElement>("#ask")
-    if (preview) ask.parentElement!.hidden = true
+    if (preview) ask.remove()
     else ask.href = "https://chatgpt.com/?q=" + encodeURIComponent(`Read ${home}llms.txt and tell me which jelly objects fit my website and how to add them.`)
     contents([...document.querySelectorAll<HTMLElement>(".body > h2")].map((h) => [h.id, h.textContent || "", h.dataset.group]))
 }

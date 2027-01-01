@@ -1,56 +1,68 @@
 <!doctype html>
-<html lang="en" data-npm="jellybox">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Library: 561 jelly objects | Jellybox</title>
+<title>Library | Squishkit</title>
 <meta name="description" content="Browse, recolor and copy 561 jelly icons, emoji faces, animals, food, tech, hearts and country flags.">
-<meta property="og:title" content="Library: 561 jelly objects | Jellybox"><meta property="og:description" content="Browse, recolor and copy 561 jelly icons, emoji faces, animals, food, tech, hearts and country flags."><meta property="og:image" content="og.png">
-<link rel="icon" href="icon.png">
-<script>{const h=document.documentElement;let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Squishkit"><meta property="og:title" content="Library | Squishkit"><meta property="og:description" content="Browse, recolor and copy 561 jelly icons, emoji faces, animals, food, tech, hearts and country flags."><meta property="og:image" content="og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>{const h=document.documentElement;h.dataset.npm="squishkit";let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
+<link rel="stylesheet" href="site.css?v=988064ea">
 </head>
 <body data-page="library">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Jellybox home"><jelly-object name="PuffyHeart" size="34" still shadow="0.5"></jelly-object><b>Jellybox</b></a>
-  <nav aria-label="Main"><a href="library.html" aria-current="page">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a></nav>
-  <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="34" still shadow="0.5"></jelly-object></button>
-</header>
-<main id="main" class="library">
-<div class="cols">
-  <div class="body">
-    <h1>Library</h1>
-    <p class="lead">561 objects in <span id="ngroups">14</span> groups. Press any of them to play. Use the name below to get the code.</p>
-    <input id="find" type="search" placeholder="Search objects or countries" aria-label="Search objects or countries" autocomplete="off">
-    <div id="groups"><noscript>Please turn on JavaScript to see the objects.</noscript></div>
-    <p id="none" hidden></p>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Squishkit home"><jelly-object name="PuffyHeart" size="32" still shadow="0.4"></jelly-object><b>Squishkit</b></a>
+    <nav aria-label="Main"><a href="library.html" aria-current="page">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a></nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="28" still shadow="0.4"></jelly-object></button>
   </div>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div id="toc"></div></nav>
+</header>
+<main id="main" class="page-library">
+<div class="wrap cols">
+  <nav class="toc" aria-label="Groups"><div id="toc"></div></nav>
+  <div class="body">
+    <div class="lhead">
+      <div><h1>Library</h1><p class="lead">561 objects. Press one to play, press its name to get the code.</p></div>
+      <input id="find" type="search" placeholder="Search objects or countries" aria-label="Search objects or countries" autocomplete="off">
+    </div>
+    <div id="groups"><noscript>Please turn on JavaScript to see the objects.</noscript></div>
+    <p id="none" role="status" hidden></p>
+  </div>
 </div>
 <div class="dock" role="toolbar" aria-label="Style">
   <div id="looks"></div>
   <div id="sets" hidden></div>
   <div id="cuts" hidden></div>
-  <button id="dice" type="button" aria-label="Surprise me with a random style"><jelly-object name="Dice" size="40" still shadow="0.4"></jelly-object></button>
+  <button id="dice" type="button" aria-label="Random style" title="Random style"><jelly-object name="Dice" size="36" still shadow="0.3"></jelly-object></button>
 </div>
 <dialog id="sheet" aria-labelledby="sname">
-  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
-  <div class="stage"><jelly-object id="big" sound></jelly-object></div>
-  <div class="info">
-    <h2 id="sname"></h2><p id="sgroup"></p>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="code"><pre><code id="scode"></code></pre><button type="button" id="scopy">Copy</button></div>
-    <p id="snote"></p>
-    <div class="row"><button type="button" class="btn" id="png">Download PNG</button><button type="button" class="btn ghost" id="img">Copy image</button></div>
+  <div class="sheet">
+    <div class="stage"><jelly-object id="big" sound></jelly-object></div>
+    <div class="info">
+      <form method="dialog"><button class="x" aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></form>
+      <h2 id="sname"></h2><p id="sgroup"></p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="code"><pre><code id="scode"></code></pre><button type="button" id="scopy">Copy</button></div>
+      <p id="snote"></p>
+      <div class="row"><button type="button" class="btn" id="png">Download PNG</button><button type="button" class="btn ghost" id="img">Copy image</button></div>
+    </div>
   </div>
 </dialog>
 
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://www.daarshan.com" target="_blank" rel="noopener">Darshan Lunagariya</a></p>
+    <nav aria-label="Footer"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a><a href="https://github.com/variablenotnull/squishkit" target="_blank" rel="noopener">GitHub</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="jelly.js"></script>
-<script src="site.js"></script>
+<script src="jelly.js?v=ec2b97b3"></script>
+<script src="site.js?v=974624de"></script>
 </body>
 </html>

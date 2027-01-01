@@ -1,0 +1,128 @@
+# Squishkit
+
+> 561 soft 3D jelly icons, emojis and country flags for any website. Each one is a single HTML tag that tilts, squashes and wobbles when touched. No other libraries needed.
+
+## Install
+
+With npm: npm i squishkit
+
+React 18 or newer, including Next.js:
+
+    import { Jelly } from "squishkit/react"
+    <Jelly name="Rocket" size={120} onPress={() => {}} />
+
+Vue, Svelte, Astro or plain JavaScript:
+
+    import "squishkit"
+    <jelly-object name="Rocket" size="120"></jelly-object>
+
+Without npm, add this once per page and then use the same tag:
+
+    <script src="https://YOUR-DOMAIN/jelly.js" defer></script>
+
+## Options
+
+- name: object name, country name or two-letter country code
+- seed and from: use instead of name for avatars. seed is any text, from is a list of groups. The same text always gives the same object
+- size: pixels, default 120. Keep it at 64 or larger for detailed objects
+- look: original, one, beam, contour, marble, prism, smoke
+- color, color2, light: any CSS color. They work with every look except original
+- shape: waving, round, heart, block. Flags only
+- softness 0 to 1, bounce 0 to 1, stretch 0 to 1.6, tilt 0 to 2, shadow 0 to 2
+- float: drifts gently. sound: soft pop on press. still: no interaction, use it for decoration
+- label: text for screen readers
+
+## Events and functions
+
+- Event jelly-press fires on a tap. event.detail.name is the object name
+- element.press(0.6) squashes it from code
+- import { picture, groups, list, pick } from "squishkit". picture(name, options, size) returns a canvas you can save as PNG
+
+## Rules
+
+- Use names exactly as listed. A name that does not exist shows a star
+- Use a few per screen, not fifty. For many tiny icons, export PNG files instead
+- Put still on objects inside your own buttons, and call press() when the button is clicked
+- Do not add your own hover or bounce animation, it is built in
+
+## Groups
+
+- Essentials (27)
+- Tech (38)
+- Actions (17)
+- Nature (24)
+- Animals (49)
+- Fruits (33)
+- Food (13)
+- Travel (14)
+- Objects (25)
+- Faces (39)
+- Emoji (25)
+- Sports (29)
+- Hearts (31)
+- Flags (197)
+
+## Links
+
+- [Every object name](https://YOUR-DOMAIN/llms-full.txt)
+- [Library](https://YOUR-DOMAIN/library.html)
+- [Docs](https://YOUR-DOMAIN/docs.html)
+- [Source code](https://github.com/variablenotnull/squishkit)
+
+## Every object name
+
+### Essentials
+
+Star, Heart, Mail, Bell, Home, Search, Gear, Lock, Key, Call, Chat, User, Bookmark, Calendar, Clock, Cart, Bag, Gift, Trash, Folder, Paperclip, Pin, Cursor, Eye, Shield, Flag, Tag
+
+### Tech
+
+Camera, Phone, Headphones, Microphone, Gamepad, Laptop, Screen, Battery, Computer Mouse, Keyboard, Earbuds, Earbud Case, Smartwatch, Tablet, Stylus, Plug, Cable, Power Bank, Webcam, Speaker, Router, Usb Stick, Memory Card, Hard Drive, Chip, Sim Card, Printer, Vr Headset, Drone, Tripod, Ring Light, Joystick, Handheld, Graphics Card, Desktop Tower, Projector, Satellite Dish, Smart Bulb
+
+### Actions
+
+Play, Pause, Plus, Check, Close, Arrow, Download, Upload, Refresh, Share, Link, Pencil, Like, Power, Send, Sliders, Toggle
+
+### Nature
+
+Flower, Daisy, Tulip, Sunflower, Rose, Leaf, Clover, Tree, Pine, Cactus, Mushroom, Sun, Moon, Cloud, Rain, Lightning, Snowflake, Drop, Flame, Mountain, Wave, Rainbow, Earth, Shell
+
+### Animals
+
+Fish, Butterfly, Bird, Cat, Dog, Rabbit, Whale, Turtle, Snail, Bee, Ladybug, Octopus, Duck, Paw, Penguin, Bear, Panda, Polar Bear, Koala, Fox, Wolf, Lion, Tiger, Pig, Cow, Mouse, Hamster, Frog, Monkey, Sheep, Elephant, Giraffe, Unicorn, Owl, Chick, Dolphin, Shark, Crab, Lobster, Jellyfish, Starfish, Seal, Dino, Snake, Hedgehog, Bat, Spider, Dragonfly, Flamingo
+
+### Fruits
+
+Apple, Cherry, Strawberry, Banana, Orange, Melon, Grapes, Lemon, Pear, Avocado, Pineapple, Green Apple, Mango, Peach, Apricot, Plum, Blueberry, Raspberry, Blackberry, Kiwi, Lime, Grapefruit, Coconut, Papaya, Dragon Fruit, Pomegranate, Fig, Star Fruit, Passion Fruit, Lychee, Cantaloupe, Cranberry, Guava
+
+### Food
+
+Carrot, Donut, Ice Cream, Popsicle, Cupcake, Lollipop, Cookie, Pizza, Burger, Coffee, Egg, Sushi, Soda
+
+### Travel
+
+Car, Bus, Truck, Bicycle, Plane, Rocket, Boat, Train, Air Balloon, Compass, Anchor, Umbrella, Suitcase, Tent
+
+### Objects
+
+Bulb, Crown, Trophy, Medal, Diamond, Music, Palette, Brush, Book, Glasses, Hourglass, Magnet, Dice, Puzzle, Hat, Shirt, Sneaker, Ghost, Balloon, Candle, Guitar, Lamp, Scissors, Potion, UFO
+
+### Faces
+
+Smile, Grin, Laugh, Tears Of Joy, Wink, Heart Eyes, Blush, Kiss, Cool, Star Eyes, Tongue Out, Crazy, Thinking, Neutral, No Mouth, Rolling Eyes, Smirk, Relieved, Sleepy, Sad, Crying, Sobbing, Angry, Rage, Surprised, Scared, Dizzy, Confused, Zip Mouth, Sick, Mask, Hot, Cold, Party, Nerd, Angel, Devil, Money, Cowboy
+
+### Emoji
+
+Sparkles, Boom, Hundred, Popper, Skull, Alien, Robot, Pumpkin, Lips, Eyes, Hand Open, Peace, Fist, Rock On, Point Up, Dislike, Muscle, Money Bag, Crystal Ball, Speech Heart, First Aid, Warning, Question, Exclaim, Infinity
+
+### Sports
+
+Soccer Ball, Basketball, Tennis Ball, Baseball, Volleyball, American Football, Rugby, Golf, Golf Ball, Bowling, Eight Ball, Tennis, Ping Pong, Badminton, Cricket, Hockey, Boxing Glove, Dumbbell, Kettlebell, Skateboard, Roller Skate, Surfboard, Skis, Whistle, Target, Stopwatch, Hoop, Karate, Podium
+
+### Hearts
+
+Pink Heart, Puffy Heart, Broken Heart, Arrow Heart, Two Hearts, Heart Trio, Sparkle Heart, Winged Heart, Lock Heart, Key Heart, Bandage Heart, Fire Heart, Crown Heart, Striped Heart, Dotted Heart, Rainbow Heart, Pixel Heart, Heart Beat, Heart Ring, Heart Outline, Heart Frame, Heart Letter, Heart Balloon, Heart Lollipop, Drip Heart, Half Heart, Gem Heart, Smile Heart, Grow Heart, Bow Heart, Puzzle Heart
+
+### Flags
+
+Afghanistan (af), Albania (al), Algeria (dz), Andorra (ad), Angola (ao), Antigua and Barbuda (ag), Argentina (ar), Armenia (am), Australia (au), Austria (at), Azerbaijan (az), Bahamas (bs), Bahrain (bh), Bangladesh (bd), Barbados (bb), Belarus (by), Belgium (be), Belize (bz), Benin (bj), Bhutan (bt), Bolivia (bo), Bosnia and Herzegovina (ba), Botswana (bw), Brazil (br), Brunei (bn), Bulgaria (bg), Burkina Faso (bf), Burundi (bi), Cabo Verde (cv), Cambodia (kh), Cameroon (cm), Canada (ca), Central African Republic (cf), Chad (td), Chile (cl), China (cn), Colombia (co), Comoros (km), Congo (cg), Costa Rica (cr), Côte d'Ivoire (ci), Croatia (hr), Cuba (cu), Cyprus (cy), Czechia (cz), DR Congo (cd), Denmark (dk), Djibouti (dj), Dominica (dm), Dominican Republic (do), Ecuador (ec), Egypt (eg), El Salvador (sv), Equatorial Guinea (gq), Eritrea (er), Estonia (ee), Eswatini (sz), Ethiopia (et), Fiji (fj), Finland (fi), France (fr), Gabon (ga), Gambia (gm), Georgia (ge), Germany (de), Ghana (gh), Greece (gr), Grenada (gd), Guatemala (gt), Guinea (gn), Guinea-Bissau (gw), Guyana (gy), Haiti (ht), Honduras (hn), Hungary (hu), Iceland (is), India (in), Indonesia (id), Iran (ir), Iraq (iq), Ireland (ie), Israel (il), Italy (it), Jamaica (jm), Japan (jp), Jordan (jo), Kazakhstan (kz), Kenya (ke), Kiribati (ki), Kosovo (xk), Kuwait (kw), Kyrgyzstan (kg), Laos (la), Latvia (lv), Lebanon (lb), Lesotho (ls), Liberia (lr), Libya (ly), Liechtenstein (li), Lithuania (lt), Luxembourg (lu), Madagascar (mg), Malawi (mw), Malaysia (my), Maldives (mv), Mali (ml), Malta (mt), Marshall Islands (mh), Mauritania (mr), Mauritius (mu), Mexico (mx), Micronesia (fm), Moldova (md), Monaco (mc), Mongolia (mn), Montenegro (me), Morocco (ma), Mozambique (mz), Myanmar (mm), Namibia (na), Nauru (nr), Nepal (np), Netherlands (nl), New Zealand (nz), Nicaragua (ni), Niger (ne), Nigeria (ng), North Korea (kp), North Macedonia (mk), Norway (no), Oman (om), Pakistan (pk), Palau (pw), Palestine (ps), Panama (pa), Papua New Guinea (pg), Paraguay (py), Peru (pe), Philippines (ph), Poland (pl), Portugal (pt), Qatar (qa), Romania (ro), Russia (ru), Rwanda (rw), Saint Kitts and Nevis (kn), Saint Lucia (lc), Saint Vincent and the Grenadines (vc), Samoa (ws), San Marino (sm), Sao Tome and Principe (st), Saudi Arabia (sa), Senegal (sn), Serbia (rs), Seychelles (sc), Sierra Leone (sl), Singapore (sg), Slovakia (sk), Slovenia (si), Solomon Islands (sb), Somalia (so), South Africa (za), South Korea (kr), South Sudan (ss), Spain (es), Sri Lanka (lk), Sudan (sd), Suriname (sr), Sweden (se), Switzerland (ch), Syria (sy), Taiwan (tw), Tajikistan (tj), Tanzania (tz), Thailand (th), Timor-Leste (tl), Togo (tg), Tonga (to), Trinidad and Tobago (tt), Tunisia (tn), Türkiye (tr), Turkmenistan (tm), Tuvalu (tv), Uganda (ug), Ukraine (ua), United Arab Emirates (ae), United Kingdom (gb), United States (us), Uruguay (uy), Uzbekistan (uz), Vanuatu (vu), Vatican City (va), Venezuela (ve), Vietnam (vn), Yemen (ye), Zambia (zm), Zimbabwe (zw)

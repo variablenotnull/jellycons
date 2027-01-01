@@ -1,12 +1,11 @@
-<div class="cols">
+<div class="wrap cols">
+  <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
   <div class="body">
     <h1>Docs</h1>
     <p class="meta"><span><code>{{npm}}</code></span><span>{{count}} objects</span><span>{{kb}} KB</span><span>no other libraries</span></p>
     <p class="lead">Soft 3D objects as a normal HTML tag. They tilt, squash, stretch and wobble on any website.</p>
-    <p>Which objects fit my site? <a id="ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
     <div class="shelf" id="shelf"></div>
-    <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist></div>
-    <p id="trynote" role="status"></p>
+    <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist><p id="trynote" role="status"></p></div>
     <div class="demo"><jelly-object id="trydemo" name="Rocket" size="150"></jelly-object></div>
     <div class="code"><pre><code id="trycode"></code></pre><button type="button">Copy</button></div>
 
@@ -24,16 +23,16 @@
     <h2 id="options" data-group="Customization">Options</h2>
     <h3>Size <small>default 120</small></h3>
     <p>Width and height in pixels. Keep detailed objects at 64 or larger.</p>
-    <div class="code"><pre><code data-code="size"></code></pre><button type="button">Copy</button></div><div class="demo left" id="sizedemo"></div>
+    <div class="code"><pre><code data-code="size"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="sizedemo"></div>
     <h3>Look <small>default "original"</small></h3>
     <p>Seven materials. <code>original</code> keeps the object's own colors, and <code>one</code> turns it into shades of a single color.</p>
-    <div class="code"><pre><code data-code="look"></code></pre><button type="button">Copy</button></div><div class="demo left" id="lookdemo"></div>
+    <div class="code"><pre><code data-code="look"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="lookdemo"></div>
     <h3>Colors <small>optional</small></h3>
     <p>Use <code>color</code>, <code>color2</code> and <code>light</code> with any look except <code>original</code>.</p>
-    <div class="code"><pre><code data-code="color"></code></pre><button type="button">Copy</button></div><div class="demo left" id="colordemo"></div>
+    <div class="code"><pre><code data-code="color"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="colordemo"></div>
     <h3>Flag shape <small>default "waving"</small></h3>
     <p>197 countries in four shapes. Round and heart cut off the corners of a flag.</p>
-    <div class="code"><pre><code data-code="shape"></code></pre><button type="button">Copy</button></div><div class="demo left" id="shapedemo"></div>
+    <div class="code"><pre><code data-code="shape"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="shapedemo"></div>
     <h3>Feel <small>optional</small></h3>
     <p>Move the sliders, then press and pull the donut.</p>
     <div class="demo feel"><jelly-object id="feeldemo" name="Donut" size="190"></jelly-object>
@@ -43,7 +42,7 @@
     <h2 id="interactions" data-group="Customization">Interactions</h2>
     <h3>Motion</h3>
     <p>Objects react to touch by default. Add <code>float</code> for a slow drift, <code>sound</code> for a soft pop, or <code>still</code> to switch everything off.</p>
-    <div class="code"><pre><code data-code="motion"></code></pre><button type="button">Copy</button></div><div class="demo left" id="motiondemo"></div>
+    <div class="code"><pre><code data-code="motion"></code></pre><button type="button">Copy</button></div><div class="demo cells" id="motiondemo"></div>
     <h3>React to a press</h3>
     <p>Each object sends a <code>jelly-press</code> event when someone taps it. Pulling it doesn't count as a tap.</p>
     <div class="demo"><jelly-object id="eventdemo" name="Bell" size="130"></jelly-object><output id="eventout">Press the bell</output></div>
@@ -54,7 +53,7 @@
 
     <h2 id="avatars" data-group="Build with it">Avatars from a name</h2>
     <p>Give it <code>seed</code> instead of a name, such as a username or email. The same text always gets the same object, so nobody's avatar changes when your team grows. Two people can share an object.</p>
-    <div class="team"><header><span>Design team</span><div class="seg" id="from" role="group" aria-label="Choose avatars from"></div></header><ul id="people"></ul><form id="addform"><input id="addname" placeholder="Add a person" aria-label="Name of the person to add" autocomplete="off"><button>Add</button></form></div>
+    <div class="team"><header><span>Design team</span><div class="seg" id="from" role="group" aria-label="Choose avatars from"></div></header><ul id="people"></ul><form id="addform"><input id="addname" placeholder="Add a person" aria-label="Name of the person to add" autocomplete="off"><button class="btn">Add</button></form></div>
     <div class="code"><pre><code id="seedcode"></code></pre><button type="button">Copy</button></div>
 
     <h2 id="reactions-h" data-group="Build with it">Reaction buttons</h2>
@@ -69,8 +68,8 @@
     <ul class="files">
       <li><i data-icon="Lightning"></i><div><b>jelly.js</b><span>The tag and all objects except flag pictures</span></div><em>{{kb}} KB</em></li>
       <li><i data-icon="Flag"></i><div><b>flags.webp</b><span>All flags. Only loads when a page shows one</span></div><em>500 KB</em></li>
-      <li><i data-icon="Puzzle"></i><div><b><a href="JellyObject.tsx" download>JellyObject.tsx</a></b><span>A component for Framer</span></div><em>Framer</em></li>
-      <li><i data-icon="Robot"></i><div><b><a href="llms.txt">llms.txt</a></b><span>Short instructions for AI tools</span></div><em>text</em></li>
+      <li><i data-icon="Puzzle"></i><div><b><a href="#framer">JellyObject.tsx</a></b><span>A component for Framer</span></div><em>Framer</em></li>
+      <li><i data-icon="Robot"></i><div><b><a href="#ai">llms.txt</a></b><span>Short instructions for AI tools</span></div><em>text</em></li>
     </ul>
 
     <h2 id="react" data-group="Reference">React, Vue and others</h2>
@@ -80,7 +79,12 @@
     <div class="code"><pre><code data-code="vue"></code></pre><button type="button">Copy</button></div>
 
     <h2 id="framer" data-group="Reference">Framer</h2>
-    <p>Create a new code file and paste in the <a href="JellyObject.tsx" download>Framer component</a>. Every option shows up in the side panel.</p>
+    <p>Copy the component, make a new code file in Framer and paste it in. Every option shows up in the side panel.</p>
+    <div class="row"><button type="button" class="btn" id="framercopy">Copy Framer component</button></div>
+
+    <h2 id="ai" data-group="Reference">AI tools</h2>
+    <p>Paste this into Claude, ChatGPT, Cursor or v0 and it knows how to use {{name}}. It is also online as <a href="llms.txt">llms.txt</a>, and <a href="llms-full.txt">llms-full.txt</a> adds the name of every object. <a id="ask" target="_blank" rel="noopener">Ask ChatGPT which objects fit your site</a></p>
+    <div class="code tall"><pre><code>{{llms}}</code></pre><button type="button">Copy</button></div>
 
     <h2 id="csp" data-group="Reference">Strict security rules</h2>
     <p>If your site uses a Content Security Policy, allow these two things. No inline styles or scripts are needed. If you use the npm package with flags, also add <code>data:</code> to <code>img-src</code>.</p>
@@ -103,5 +107,4 @@
       <details><summary>Where do the flags come from?</summary><p>From flag-icons, an open source set with the MIT license.</p></details>
     </div>
   </div>
-  <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
 </div>

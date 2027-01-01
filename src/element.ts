@@ -94,6 +94,7 @@ class JellyElement extends Base {
         super()
         const root = this.attachShadow({ mode: "open" }), css = ":host{display:inline-block;position:relative;width:120px;aspect-ratio:1;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;vertical-align:middle}:host([hidden]){display:none}:host([still]){cursor:inherit;touch-action:auto}canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none;opacity:0;transition:opacity .25s}"
         this.cv.setAttribute("aria-hidden", "true")
+        this.cv.width = this.cv.height = 0 // an empty canvas is 300px wide and would stretch narrow pages
         // works on sites with strict security rules, where style tags are blocked
         try { if (!sheetCss) { sheetCss = new CSSStyleSheet(); sheetCss.replaceSync(css) } root.adoptedStyleSheets = [sheetCss] } catch { const s = document.createElement("style"); s.textContent = css; root.append(s) }
         root.append(this.cv)

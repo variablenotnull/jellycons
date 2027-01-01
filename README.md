@@ -1,19 +1,19 @@
-# Jellybox
+# Squishkit
 
 561 soft 3D icons, emojis and country flags that tilt, squash, stretch and wobble. One HTML tag, no dependencies, about 43 KB zipped.
 
-![Jellybox](og.png)
+![Squishkit](og.png)
 
 ## Install
 
 ```
-npm i jellybox
+npm i squishkit
 ```
 
 **React** (18 and newer, types included)
 
 ```jsx
-import { Jelly } from "jellybox/react"
+import { Jelly } from "squishkit/react"
 
 <Jelly name="Rocket" size={120} onPress={() => console.log("squish")} />
 ```
@@ -21,7 +21,7 @@ import { Jelly } from "jellybox/react"
 **Vue, Svelte, Astro or plain JavaScript**
 
 ```html
-<script type="module">import "jellybox"</script>
+<script type="module">import "squishkit"</script>
 
 <jelly-object name="Rocket" size="120"></jelly-object>
 ```
@@ -54,7 +54,7 @@ npm run build
 This builds the package into `dist/` and the website into `public/`.
 
 - `src/` the jelly engine, all drawings and the React component
-- `site/` the website. Name, payment links and contact email are in `site/brand.json`
+- `site/` the website. Name, domain, payment links and contact email are in `site/brand.json`
 
 ## License
 

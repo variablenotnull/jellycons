@@ -1,10 +1,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="{{name}} home"><jelly-object name="PuffyHeart" size="34" still shadow="0.5"></jelly-object><b>{{name}}</b></a>
-  <nav aria-label="Main"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a></nav>
-  <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="34" still shadow="0.5"></jelly-object></button>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="{{name}} home"><jelly-object name="PuffyHeart" size="32" still shadow="0.4"></jelly-object><b>{{name}}</b></a>
+    <nav aria-label="Main"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a></nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="28" still shadow="0.4"></jelly-object></button>
+  </div>
 </header>
-<main id="main" class="{{page}}">
+<main id="main" class="page-{{page}}">
 <!--PAGE-->
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="{{makerSite}}" target="_blank" rel="noopener">{{maker}}</a></p>
+    <nav aria-label="Footer"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a><a href="{{github}}" target="_blank" rel="noopener">GitHub</a><a href="llms.txt">llms.txt</a></nav>
+  </div>
+</footer>
 <div id="toast" role="status" aria-live="polite"></div>
