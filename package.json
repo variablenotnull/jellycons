@@ -39,7 +39,7 @@
     "url": "git+https://github.com/variablenotnull/jellycons.git"
   },
   "author": "Darshan Lunagariya",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "peerDependencies": {
     "react": ">=18"
   },

@@ -60,6 +60,6 @@ This builds the package into `dist/` and the website into `public/`.
 
 ## License
 
-Not decided yet. Until a license is added, all rights are reserved.
+MIT. Free for personal and paid projects. Keep the copyright notice from `LICENSE`.
 
 Flag pictures come from [flag-icons](https://github.com/lipis/flag-icons) (MIT). See `src/flag-icons-LICENSE.txt`.
