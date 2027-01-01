@@ -69,15 +69,14 @@ const SETNAMES = ["Blue", "Red", "Green", "Violet", "Orange", "Slate"]
 const swatch = (c: string[]) => { const d = document.createElement("i"); d.style.background = `linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`; return d }
 
 // ---------- GitHub stars ----------
-// asked at most once an hour per visitor. If GitHub doesn't answer, the button still works, only without a number
+// asked at most every ten minutes per visitor. If GitHub doesn't answer, the button still works, only without a number
 async function stars() {
     const all = document.querySelectorAll<HTMLAnchorElement>(".stars"), repo = all[0]?.href.split("github.com/")[1]
     if (!repo) return
-    // a zero tells visitors nobody has tried it, so the number starts at the first star
-    const show = (n: number) => n > 0 && all.forEach((a) => { const b = a.querySelector("b")!; b.textContent = n < 1000 ? String(n) : (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".0", "") + "k"; b.hidden = false; a.setAttribute("aria-label", `Star on GitHub, ${n} ${n === 1 ? "star" : "stars"}`) })
+    const show = (n: number) => all.forEach((a) => { a.querySelector("b")!.hidden = false; a.querySelector("i")!.textContent = n < 1000 ? String(n) : (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".0", "") + "k"; a.setAttribute("aria-label", `Star on GitHub, ${n} ${n === 1 ? "star" : "stars"}`) })
     let old: { n: number; t: number } | null = null
     try { old = JSON.parse(localStorage.getItem("stars") || "null") } catch {}
-    if (old && typeof old.n === "number") { show(old.n); if (Date.now() - old.t < 3600e3) return }
+    if (old && typeof old.n === "number") { show(old.n); if (Date.now() - old.t < 600e3) return }
     try {
         const r = await fetch("https://api.github.com/repos/" + repo.replace(/\/$/, "")), n = r.ok ? (await r.json()).stargazers_count : null
         if (typeof n !== "number") return
