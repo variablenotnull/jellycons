@@ -1,4 +1,4 @@
-/* Squishkit 0.1.0. Flag pictures: flag-icons, MIT licence. */
+/* Jellycons 0.1.0. Flag pictures: flag-icons, MIT licence. */
 (()=>{var S2=Object.defineProperty;var Z2=(a,n,o)=>n in a?S2(a,n,{enumerable:!0,configurable:!0,writable:!0,value:o}):a[n]=o;var W=(a,n,o)=>Z2(a,typeof n!="symbol"?n+"":n,o);var E2=`#version 300 es
 in vec2 a; out vec2 vUv; void main(){ vUv = a; gl_Position = vec4(a, 0.0, 1.0); }`,k2=`#version 300 es
 precision highp float; precision highp sampler2D;

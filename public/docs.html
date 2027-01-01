@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Docs | Squishkit</title>
+<title>Docs | Jellycons</title>
 <meta name="description" content="Add jelly objects to plain HTML, React, Vue, Next.js or Framer.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Squishkit"><meta property="og:title" content="Docs | Squishkit"><meta property="og:description" content="Add jelly objects to plain HTML, React, Vue, Next.js or Framer."><meta property="og:image" content="og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jellycons"><meta property="og:title" content="Docs | Jellycons"><meta property="og:description" content="Add jelly objects to plain HTML, React, Vue, Next.js or Framer."><meta property="og:image" content="og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<script>{const h=document.documentElement;h.dataset.npm="squishkit";let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
+<script>{const h=document.documentElement;h.dataset.npm="jellycons";let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
 <link rel="stylesheet" href="site.css?v=988064ea">
 </head>
 <body data-page="docs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Squishkit home"><jelly-object name="PuffyHeart" size="32" still shadow="0.4"></jelly-object><b>Squishkit</b></a>
+    <a class="logo" href="index.html" aria-label="Jellycons home"><jelly-object name="PuffyHeart" size="32" still shadow="0.4"></jelly-object><b>Jellycons</b></a>
     <nav aria-label="Main"><a href="library.html">Library</a><a href="docs.html" aria-current="page">Docs</a><a href="sponsor.html">Sponsor</a></nav>
     <button id="theme" type="button" aria-label="Switch between light and dark"><jelly-object name="Sun" size="28" still shadow="0.4"></jelly-object></button>
   </div>
@@ -26,7 +26,7 @@
   <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
   <div class="body">
     <h1>Docs</h1>
-    <p class="meta"><span><code>squishkit</code></span><span>561 objects</span><span>43 KB</span><span>no other libraries</span></p>
+    <p class="meta"><span><code>jellycons</code></span><span>561 objects</span><span>43 KB</span><span>no other libraries</span></p>
     <p class="lead">Soft 3D objects as a normal HTML tag. They tilt, squash, stretch and wobble on any website.</p>
     <div class="shelf" id="shelf"></div>
     <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist><p id="trynote" role="status"></p></div>
@@ -107,23 +107,23 @@
     <div class="row"><button type="button" class="btn" id="framercopy">Copy Framer component</button></div>
 
     <h2 id="ai" data-group="Reference">AI tools</h2>
-    <p>Paste this into Claude, ChatGPT, Cursor or v0 and it knows how to use Squishkit. It is also online as <a href="llms.txt">llms.txt</a>, and <a href="llms-full.txt">llms-full.txt</a> adds the name of every object. <a id="ask" target="_blank" rel="noopener">Ask ChatGPT which objects fit your site</a></p>
-    <div class="code tall"><pre><code># Squishkit
+    <p>Paste this into Claude, ChatGPT, Cursor or v0 and it knows how to use Jellycons. It is also online as <a href="llms.txt">llms.txt</a>, and <a href="llms-full.txt">llms-full.txt</a> adds the name of every object. <a id="ask" target="_blank" rel="noopener">Ask ChatGPT which objects fit your site</a></p>
+    <div class="code tall"><pre><code># Jellycons
 
 > 561 soft 3D jelly icons, emojis and country flags for any website. Each one is a single HTML tag that tilts, squashes and wobbles when touched. No other libraries needed.
 
 ## Install
 
-With npm: npm i squishkit
+With npm: npm i jellycons
 
 React 18 or newer, including Next.js:
 
-    import { Jelly } from "squishkit/react"
+    import { Jelly } from "jellycons/react"
     &lt;Jelly name="Rocket" size={120} onPress={() => {}} />
 
 Vue, Svelte, Astro or plain JavaScript:
 
-    import "squishkit"
+    import "jellycons"
     &lt;jelly-object name="Rocket" size="120">&lt;/jelly-object>
 
 Without npm, add this once per page and then use the same tag:
@@ -146,7 +146,7 @@ Without npm, add this once per page and then use the same tag:
 
 - Event jelly-press fires on a tap. event.detail.name is the object name
 - element.press(0.6) squashes it from code
-- import { picture, groups, list, pick } from "squishkit". picture(name, options, size) returns a canvas you can save as PNG
+- import { picture, groups, list, pick } from "jellycons". picture(name, options, size) returns a canvas you can save as PNG
 
 ## Rules
 
@@ -177,7 +177,7 @@ Without npm, add this once per page and then use the same tag:
 - [Every object name](https://YOUR-DOMAIN/llms-full.txt)
 - [Library](https://YOUR-DOMAIN/library.html)
 - [Docs](https://YOUR-DOMAIN/docs.html)
-- [Source code](https://github.com/variablenotnull/squishkit)
+- [Source code](https://github.com/variablenotnull/jellycons)
 </code></pre><button type="button">Copy</button></div>
 
     <h2 id="csp" data-group="Reference">Strict security rules</h2>
@@ -207,12 +207,12 @@ Without npm, add this once per page and then use the same tag:
 <footer class="foot">
   <div class="wrap">
     <p>Made by <a href="https://www.daarshan.com" target="_blank" rel="noopener">Darshan Lunagariya</a></p>
-    <nav aria-label="Footer"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a><a href="https://github.com/variablenotnull/squishkit" target="_blank" rel="noopener">GitHub</a><a href="llms.txt">llms.txt</a></nav>
+    <nav aria-label="Footer"><a href="library.html">Library</a><a href="docs.html">Docs</a><a href="sponsor.html">Sponsor</a><a href="https://github.com/variablenotnull/jellycons" target="_blank" rel="noopener">GitHub</a><a href="llms.txt">llms.txt</a></nav>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="jelly.js?v=ec2b97b3"></script>
+<script src="jelly.js?v=0483abed"></script>
 <script src="site.js?v=974624de"></script>
 </body>
 </html>

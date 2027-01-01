@@ -1,5 +1,5 @@
 {
-  "name": "squishkit",
+  "name": "jellycons",
   "version": "0.1.0",
   "description": "561 soft 3D jelly icons, emojis and flags that squash, stretch and wobble. One HTML tag, no dependencies.",
   "type": "module",
@@ -36,7 +36,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/variablenotnull/squishkit.git"
+    "url": "git+https://github.com/variablenotnull/jellycons.git"
   },
   "author": "Darshan Lunagariya",
   "license": "UNLICENSED",
@@ -51,5 +51,5 @@
   "devDependencies": {
     "esbuild": "^0.28.2"
   },
-  "bugs": "https://github.com/variablenotnull/squishkit/issues"
+  "bugs": "https://github.com/variablenotnull/jellycons/issues"
 }

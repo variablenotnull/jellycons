@@ -1,19 +1,19 @@
-# Squishkit
+# Jellycons
 
 > 561 soft 3D jelly icons, emojis and country flags for any website. Each one is a single HTML tag that tilts, squashes and wobbles when touched. No other libraries needed.
 
 ## Install
 
-With npm: npm i squishkit
+With npm: npm i jellycons
 
 React 18 or newer, including Next.js:
 
-    import { Jelly } from "squishkit/react"
+    import { Jelly } from "jellycons/react"
     <Jelly name="Rocket" size={120} onPress={() => {}} />
 
 Vue, Svelte, Astro or plain JavaScript:
 
-    import "squishkit"
+    import "jellycons"
     <jelly-object name="Rocket" size="120"></jelly-object>
 
 Without npm, add this once per page and then use the same tag:
@@ -36,7 +36,7 @@ Without npm, add this once per page and then use the same tag:
 
 - Event jelly-press fires on a tap. event.detail.name is the object name
 - element.press(0.6) squashes it from code
-- import { picture, groups, list, pick } from "squishkit". picture(name, options, size) returns a canvas you can save as PNG
+- import { picture, groups, list, pick } from "jellycons". picture(name, options, size) returns a canvas you can save as PNG
 
 ## Rules
 
@@ -67,4 +67,4 @@ Without npm, add this once per page and then use the same tag:
 - [Every object name](https://YOUR-DOMAIN/llms-full.txt)
 - [Library](https://YOUR-DOMAIN/library.html)
 - [Docs](https://YOUR-DOMAIN/docs.html)
-- [Source code](https://github.com/variablenotnull/squishkit)
+- [Source code](https://github.com/variablenotnull/jellycons)

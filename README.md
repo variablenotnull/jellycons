@@ -1,19 +1,19 @@
-# Squishkit
+# Jellycons
 
 561 soft 3D icons, emojis and country flags that tilt, squash, stretch and wobble. One HTML tag, no dependencies, about 43 KB zipped.
 
-![Squishkit](og.png)
+![Jellycons](og.png)
 
 ## Install
 
 ```
-npm i squishkit
+npm i jellycons
 ```
 
 **React** (18 and newer, types included)
 
 ```jsx
-import { Jelly } from "squishkit/react"
+import { Jelly } from "jellycons/react"
 
 <Jelly name="Rocket" size={120} onPress={() => console.log("squish")} />
 ```
@@ -21,7 +21,7 @@ import { Jelly } from "squishkit/react"
 **Vue, Svelte, Astro or plain JavaScript**
 
 ```html
-<script type="module">import "squishkit"</script>
+<script type="module">import "jellycons"</script>
 
 <jelly-object name="Rocket" size="120"></jelly-object>
 ```
