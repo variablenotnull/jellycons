@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://jellycons.dev/sitemap.xml

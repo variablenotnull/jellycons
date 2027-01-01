@@ -43,7 +43,7 @@ const PAGES = [
 ]
 async function website(dir, preview) {
   clean(dir); fs.mkdirSync(dir + "/fonts")
-  await build({ entryPoints: ["site/site.ts"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: dir + "/site.js", logLevel: "error", define: { PREVIEW: String(preview) } })
+  await build({ entryPoints: ["site/site.ts"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: dir + "/site.js", logLevel: "error", define: { PREVIEW: String(preview), SITE: JSON.stringify(site) } })
   await build({ entryPoints: ["site/site.css"], bundle: true, minify: true, outfile: dir + "/site.css", logLevel: "error", external: ["fonts/*"] })
   fs.copyFileSync("dist/jelly.js", dir + "/jelly.js"); fs.copyFileSync("src/flags.webp", dir + "/flags.webp")
   for (const f of ["og.jpg", "icon.png"]) fs.copyFileSync("site/" + f, `${dir}/${f}`)
@@ -56,7 +56,7 @@ async function website(dir, preview) {
   for (const [file, title, desc] of PAGES) {
     if (preview && file === "404") continue
     const body = rd(`site/pages/${file}.html`), nav = shell.replace(`href="${file}.html"`, `href="${file}.html" aria-current="page"`)
-    const inner = fill(linked(nav.replace("<!--PAGE-->", () => body).replaceAll("{{page}}", file === "404" ? "lost" : file), preview)), T = fill(title), D = fill(desc), url = site + (file === "index" ? "" : file + ".html")
+    const inner = fill(linked(nav.replace("<!--PAGE-->", () => body).replaceAll("{{page}}", file === "404" ? "lost" : file), preview)), T = fill(title), D = fill(desc), url = site + (file === "index" ? "" : file)
     const early = `<script>{const h=document.documentElement;h.dataset.npm=${JSON.stringify(B.npm)};let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>`
     const css = `<link rel="stylesheet" href="${v("site.css")}">`, js = `<script src="${v("jelly.js")}"></script>\n<script src="${v("site.js")}"></script>`
     if (preview && file === "index") {
@@ -71,7 +71,7 @@ async function website(dir, preview) {
   fs.writeFileSync(dir + "/_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n${open.map((f) => `${f}\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n`).join("")}/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.txt\n  Content-Type: text/plain; charset=utf-8\n`)
   fs.writeFileSync(dir + "/vercel.json", JSON.stringify({ headers: open.map((source) => ({ source, headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] })) }, null, 2))
   fs.writeFileSync(dir + "/robots.txt", `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}sitemap.xml\n` : ""}`)
-  if (site) fs.writeFileSync(dir + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "library.html", "docs.html", "sponsor.html"].map((p) => `<url><loc>${site}${p}</loc></url>`).join("\n")}\n</urlset>\n`)
+  if (site) fs.writeFileSync(dir + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "library", "docs", "sponsor"].map((p) => `<url><loc>${site}${p}</loc></url>`).join("\n")}\n</urlset>\n`)
 }
 await website("public", false)
 if (process.env.PREVIEW) await website(process.env.PREVIEW, true)

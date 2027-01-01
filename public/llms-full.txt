@@ -18,7 +18,7 @@ Vue, Svelte, Astro or plain JavaScript:
 
 Without npm, add this once per page and then use the same tag:
 
-    <script src="https://YOUR-DOMAIN/jelly.js" defer></script>
+    <script src="https://jellycons.dev/jelly.js" defer></script>
 
 ## Options
 
@@ -64,9 +64,9 @@ Without npm, add this once per page and then use the same tag:
 
 ## Links
 
-- [Every object name](https://YOUR-DOMAIN/llms-full.txt)
-- [Library](https://YOUR-DOMAIN/library.html)
-- [Docs](https://YOUR-DOMAIN/docs.html)
+- [Every object name](https://jellycons.dev/llms-full.txt)
+- [Library](https://jellycons.dev/library)
+- [Docs](https://jellycons.dev/docs)
 - [Source code](https://github.com/variablenotnull/jellycons)
 
 ## Every object name

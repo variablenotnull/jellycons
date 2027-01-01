@@ -4,6 +4,8 @@
 
 ![Jellycons](og.jpg)
 
+**Website:** https://jellycons.dev/
+
 ## Install
 
 ```

@@ -51,5 +51,6 @@
   "devDependencies": {
     "esbuild": "^0.28.2"
   },
-  "bugs": "https://github.com/variablenotnull/jellycons/issues"
+  "bugs": "https://github.com/variablenotnull/jellycons/issues",
+  "homepage": "https://jellycons.dev/"
 }

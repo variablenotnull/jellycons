@@ -52,6 +52,6 @@ Without npm, add this once per page and then use the same tag:
 ## Links
 
 - [Every object name]({{site}}llms-full.txt)
-- [Library]({{site}}library.html)
-- [Docs]({{site}}docs.html)
+- [Library]({{site}}library)
+- [Docs]({{site}}docs)
 - [Source code]({{github}})

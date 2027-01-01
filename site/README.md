@@ -4,6 +4,8 @@
 
 ![{{name}}](og.jpg)
 
+**Website:** {{site}}
+
 ## Install
 
 ```

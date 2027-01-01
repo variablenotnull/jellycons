@@ -4,9 +4,9 @@ const J = (window as any).Jelly as { groups: string[]; list: (g: string) => stri
 const page = document.body.dataset.page, calm = matchMedia("(prefers-reduced-motion: reduce)").matches
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 // set by the build. The preview copy runs inside claude.ai, where the address is not the real one
-declare const PREVIEW: boolean
+declare const PREVIEW: boolean, SITE: string
 const preview = PREVIEW || !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-const home = preview ? "https://your-site.com/" : new URL(".", location.href).href
+const home = SITE ? SITE : preview ? "https://your-site.com/" : new URL(".", location.href).href
 const NPM = document.documentElement.dataset.npm || "jelly"
 const script = `<script src="${home}jelly.js" defer></script>`
 const make = (name: string, attrs: Record<string, string> = {}) => { const e = document.createElement("jelly-object") as El; for (const [k, v] of Object.entries({ name, ...attrs })) e.setAttribute(k, v); return e }
@@ -311,7 +311,7 @@ if (page === "docs") {
     document.querySelectorAll<HTMLElement>(".code button").forEach((b) => (b.onclick = () => copy(b.parentElement!.querySelector("code")!.textContent || "")))
     // asking an AI only works once the site has a real address
     const ask = $<HTMLAnchorElement>("#ask")
-    if (preview) ask.remove()
+    if (preview && !SITE) ask.remove()
     else ask.href = "https://chatgpt.com/?q=" + encodeURIComponent(`Read ${home}llms.txt and tell me which jelly objects fit my website and how to add them.`)
     contents([...document.querySelectorAll<HTMLElement>(".body > h2")].map((h) => [h.id, h.textContent || "", h.dataset.group]))
 }
