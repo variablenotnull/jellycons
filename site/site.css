@@ -41,12 +41,14 @@ code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14p
 /* home: one screen, the pile lies along the bottom */
 body[data-page=index]{height:100svh;min-height:640px;overflow:hidden;position:relative}[data-page=index] .top{background:none;border:0}[data-page=index] .foot{display:none}[data-page=index] main{position:static;overflow:visible}
 .hero{position:relative;z-index:2;text-align:center;padding:clamp(24px,8vh,88px) var(--gap) 0;pointer-events:none}.hero :is(.cta>*,h1 jelly-object){pointer-events:auto}
-.hero h1{font-size:clamp(40px,7vw,100px);line-height:1.08}.hero h1 span{display:block;white-space:nowrap}.hero h1 jelly-object{width:1.16em;margin:-.2em 0 -.12em}
+.hero h1{font-size:clamp(40px,min(7vw,11.5vh),100px);line-height:1.08}.hero h1 span{display:block;white-space:nowrap}.hero h1 jelly-object{width:1.16em;margin:-.2em 0 -.12em}
 .hero p{font-size:clamp(17px,1.6vw,21px);color:var(--soft);margin:20px 0 28px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 #cmd{display:flex;align-items:center;gap:20px;min-height:48px;padding:0 16px;border-radius:var(--r2);background:var(--bg);border:1px solid var(--line)}html[data-mode=light] #cmd{border-color:#cdd0d8}html[data-mode=dark] #cmd{border-color:#3a3e48}#cmd code{font-size:16px;white-space:nowrap}#cmd span{font-size:15px;font-weight:600;color:var(--soft)}#cmd:hover span{color:var(--ink)}
 #pile{position:absolute;inset:0;overflow:hidden;z-index:1}#pile jelly-object{position:absolute;left:0;top:0;touch-action:none;cursor:grab;will-change:transform}#pile jelly-object:active{cursor:grabbing}
 .react{display:flex;gap:8px;flex-wrap:wrap}.react button{display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 6px;border-radius:var(--r2);background:var(--card);border:1px solid var(--line);font-weight:600;font-variant-numeric:tabular-nums}.react button[aria-pressed=true]{border-color:var(--ink)}.react jelly-object{width:34px}
+
+.band{margin-top:clamp(64px,8vw,112px)}.head{margin-bottom:28px}.head p{margin:8px 0 0;color:var(--soft);max-width:36em}
 
 /* library and docs */
 .cols{display:grid;grid-template-columns:184px minmax(0,1fr);gap:clamp(32px,4.5vw,64px);padding-top:40px}
