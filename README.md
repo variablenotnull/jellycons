@@ -1,8 +1,8 @@
 # Jellycons
 
-561 soft 3D icons, emojis and country flags that tilt, squash, stretch and wobble. One HTML tag, no dependencies, about 43 KB zipped.
+561 soft 3D icons, emojis and country flags that tilt, squash, stretch and wobble. One HTML tag, no dependencies, about 44 KB zipped.
 
-![Jellycons](og.png)
+![Jellycons](og.jpg)
 
 ## Install
 

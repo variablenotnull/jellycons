@@ -218,8 +218,9 @@ class JellyElement extends Base {
 /** Draws one object into a picture, for example to save it as a PNG. */
 async function picture(name: string, options: Record<string, string> = {}, size = 1024) {
     const set = setupOf((k) => (k === "name" ? name : options[k] ?? null)), c = document.createElement("canvas")
-    c.width = c.height = Math.min(1600, size)
-    drawJelly(c, keyOf(set), formOf(set, set.flag ? await flagPicture(set.name) : undefined), newState(), set.look.seed, [0, 0], set.look, 1.5)
+    c.width = c.height = Math.min(2048, size)
+    const flag = set.flag ? await flagPicture(set.name) : undefined
+    inDetail(keyOf(set), (key) => drawJelly(c, key, formOf(set, flag), newState(), set.look.seed, [0, 0], set.look, 2))
     return c
 }
 if (typeof customElements !== "undefined" && !customElements.get("jelly-object")) customElements.define("jelly-object", JellyElement)

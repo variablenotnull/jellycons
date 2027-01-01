@@ -46,7 +46,7 @@ async function website(dir, preview) {
   await build({ entryPoints: ["site/site.ts"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: dir + "/site.js", logLevel: "error", define: { PREVIEW: String(preview) } })
   await build({ entryPoints: ["site/site.css"], bundle: true, minify: true, outfile: dir + "/site.css", logLevel: "error", external: ["fonts/*"] })
   fs.copyFileSync("dist/jelly.js", dir + "/jelly.js"); fs.copyFileSync("src/flags.webp", dir + "/flags.webp")
-  for (const f of ["og.png", "icon.png"]) fs.copyFileSync("site/" + f, `${dir}/${f}`)
+  for (const f of ["og.jpg", "icon.png"]) fs.copyFileSync("site/" + f, `${dir}/${f}`)
   for (const f of fs.readdirSync("site/fonts")) fs.copyFileSync("site/fonts/" + f, `${dir}/fonts/${f}`)
   fs.writeFileSync(dir + "/framer.js", "window.FRAMER=" + JSON.stringify(rd("site/JellyObject.tsx")) + "\n")
   fs.writeFileSync(dir + "/llms.txt", llms); fs.writeFileSync(dir + "/llms-full.txt", full)
@@ -63,7 +63,7 @@ async function website(dir, preview) {
       fs.writeFileSync(dir + "/preview.html", `<title>${B.name} jelly icons</title>\n<meta name="claude:search" content="Website for a library of soft 3D jelly icons, emoji faces, animals, food, hearts and country flags. Home page with a tray of jelly objects to grab and throw, a library to browse, recolor and copy, docs with live examples and a sponsor page.">\n<meta name="claude:viewport-fit-sides" content="cover">\n${early}\n${css}\n<script>document.body.dataset.page='index'</script>\n${inner}\n${js}`)
       continue
     }
-    const share = file === "404" ? '<meta name="robots" content="noindex">\n<base href="/">' : `${site ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n` : ""}<meta property="og:type" content="website"><meta property="og:site_name" content="${B.name}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${site}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`
+    const share = file === "404" ? '<meta name="robots" content="noindex">\n<base href="/">' : `${site ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n` : ""}<meta property="og:type" content="website"><meta property="og:site_name" content="${B.name}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${site}og.jpg"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta name="twitter:card" content="summary_large_image">`
     fs.writeFileSync(`${dir}/${file}.html`, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${T}</title>\n<meta name="description" content="${D}">\n${share}\n<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">\n<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">\n<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>\n${early}\n${css}\n</head>\n<body data-page="${file}">\n${inner}\n${js}\n</body>\n</html>\n`)
   }
   if (preview) return

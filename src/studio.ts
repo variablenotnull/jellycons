@@ -39,7 +39,7 @@ function getForm(st: Studio, key: string, make: () => Form) {
     }
     gl.activeTexture(gl.TEXTURE0)
     const form = tex()
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, GRID, GRID, 0, gl.RG, gl.FLOAT, made.form)
+    gl.texImage2D(gl.TEXTURE_2D, 0, GRID > 256 && gl.getExtension("OES_texture_float_linear") ? gl.RG32F : gl.RG16F, GRID, GRID, 0, gl.RG, gl.FLOAT, made.form)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     const tint = tex()
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, made.tint)
@@ -75,4 +75,15 @@ function drawJelly(out: HTMLCanvasElement, key: string, make: () => Form, s: Jel
     ctx.clearRect(0, 0, out.width, out.width); ctx.imageSmoothingQuality = "high"
     ctx.drawImage(cv, 0, cv.height - n, n, n, 0, 0, out.width, out.width)
     return true
+}
+
+/** Runs one drawing with a much finer shape map, then gives the memory back. */
+function inDetail(key: string, draw: (key: string) => void) {
+    const k = "fine:" + key
+    GRID = 1024; PAINT = 2048
+    try { draw(k) } finally {
+        GRID = 256; PAINT = 512
+        const f = forms.get(k)
+        if (f && studio) { studio.gl.deleteTexture(f.form); studio.gl.deleteTexture(f.tint); forms.delete(k) }
+    }
 }

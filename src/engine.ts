@@ -204,7 +204,8 @@ void main(){
 }`
 
 // ---------- turning a drawing into a 3D form ----------
-const GRID = 256
+// size of the shape map and of the colour picture. Saved pictures use larger ones
+let GRID = 256, PAINT = 512
 const INF = 1e20
 function edt1(f: Float64Array, o: number, step: number, n: number, v: Uint16Array, z: Float64Array, g: Float64Array) {
     v[0] = 0; z[0] = -INF; z[1] = INF; g[0] = f[o]
@@ -261,7 +262,7 @@ function buildForm(parts: Part[], recolor?: (c: string) => string): Form {
         D.fill(0)
         for (let b = y0; b <= y1; b++) for (let a = x0; a <= x1; a++) { const i = b * N + a; D[i] = Math.sqrt(Math.min(f[i], 1e6)) * U }
         // smooth the ridges in the middle, keep the outline exact
-        const S = D.slice(); soften(S, N, p.m === "body" ? 5 : 2, 2)
+        const S = D.slice(); soften(S, N, Math.round(((p.m === "body" ? 5 : 2) * N) / 256), 2)
         for (let b = y0; b <= y1; b++) for (let a = x0; a <= x1; a++) {
             const i = b * N + a, v = px[i * 4 + 3] / 255
             if (p.m === "cut") { mask[i] *= 1 - v; H[i] *= 1 - v; continue }
@@ -282,7 +283,7 @@ function buildForm(parts: Part[], recolor?: (c: string) => string): Form {
     const form = new Float32Array(N * N * 2)
     for (let i = 0; i < N * N; i++) { const d = (Math.sqrt(Math.min(inn[i], 1e6)) - Math.sqrt(Math.min(out[i], 1e6))) * U; form[i * 2] = d > 0 ? Math.max(0.02 * Math.min(1, d / 0.02), H[i]) : d; form[i * 2 + 1] = d }
     // colours: first painted a little too big, so no edge ever shows a gap
-    const tint = document.createElement("canvas"), T = 512
+    const tint = document.createElement("canvas"), T = PAINT
     tint.width = tint.height = T
     const t = tint.getContext("2d")!, col = recolor || ((v: string) => v)
     t.lineJoin = t.lineCap = "round"; t.fillStyle = col(parts[0].c); t.fillRect(0, 0, T, T)

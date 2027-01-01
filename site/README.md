@@ -2,7 +2,7 @@
 
 {{count}} soft 3D icons, emojis and country flags that tilt, squash, stretch and wobble. One HTML tag, no dependencies, about {{kb}} KB zipped.
 
-![{{name}}](og.png)
+![{{name}}](og.jpg)
 
 ## Install
 

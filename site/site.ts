@@ -253,7 +253,7 @@ if (page === "library") {
     function open(n: string) { now = n; big.setAttribute("name", n); dress(big, true); $("#sname").textContent = J.title(n); $("#sgroup").textContent = J.groups.find((g) => J.list(g).includes(n)) || ""; framed = ""; show(); if (tab === "Framer") frame(); if (!sheet.open) sheet.showModal() }
     sheet.onclick = (e) => { if (e.target === sheet) sheet.close() }
     $("#scopy").onclick = () => (tab === "Framer" && !framed ? toast("Still loading") : copy(CODE[tab][0]()))
-    const png = async () => { const o = attrs(); if (/^[a-z]{2}$/.test(now)) o.shape = style.shape; const c = await J.picture(now, o, 1200); return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no()), "image/png")) }
+    const png = async () => { const o = attrs(); if (/^[a-z]{2}$/.test(now)) o.shape = style.shape; const c = await J.picture(now, o, 2048); return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no()), "image/png")) }
     // the preview only offers saving once its host has allowed it
     if (PREVIEW) { $("#png").hidden = true; saver!.then((d) => ($("#png").hidden = !d)) }
     $("#png").onclick = async () => { try { await save(await png(), J.title(now).replace(/[^\w\u00c0-\u024f]+/g, "-").toLowerCase() + ".png") } catch { toast("The picture could not be made") } }
