@@ -87,7 +87,7 @@ function reactions(list: [string, number][]) {
     }
 }
 function pile() {
-    const box = $("#pile"), names = ["Smile", "PuffyHeart", "Star", "Melon", "SoccerBall", "Panda", "Cactus", "Mail", "Cool", "Donut", "Rocket", "Fox", "Camera", "Cherry", "ca", "Flower", "Gamepad", "Skull", "Car", "Kiwi", "FireHeart", "Cloud", "in", "Basketball", "Frog", "Diamond", "Burger", "Robot", "jp", "Headphones", "Strawberry", "Bell", "Octopus", "br", "Sunflower", "Pumpkin", "HeartEyes", "EightBall", "Butterfly", "Avocado", "Lemon", "Lightning", "Penguin"].filter((n) => J.find(n) !== "Star" || n === "Star")
+    const box = $("#pile"), names = ["Smile", "PuffyHeart", "Star", "Octopus", "SoccerBall", "Panda", "Cactus", "Mail", "Cool", "Donut", "Rocket", "Fox", "Camera", "Cherry", "ca", "Flower", "Gamepad", "Skull", "Car", "Kiwi", "FireHeart", "Cloud", "in", "Basketball", "Frog", "Diamond", "Burger", "Robot", "jp", "Headphones", "Strawberry", "Bell", "Melon", "br", "Sunflower", "Pumpkin", "HeartEyes", "EightBall", "Butterfly", "Avocado", "Lemon", "Lightning", "Penguin"].filter((n) => J.find(n) !== "Star" || n === "Star")
     interface Body { e: El; x: number; y: number; vx: number; vy: number; a: number; w: number; r: number; size: number; sq: number; sv: number; dir: number; held: boolean }
     let W = box.clientWidth, H = box.clientHeight, all: Body[] = [], raf = 0, last = 0, quiet = 0
     const count = () => Math.round(Math.max(H > W && W > 600 ? 32 : 24, Math.min(names.length, W / 38))), unit = () => Math.max(76, Math.min(122, H * (W > H ? 0.125 : 1), Math.max(W * 0.082, Math.min(W * 0.16, H * 0.1))))
