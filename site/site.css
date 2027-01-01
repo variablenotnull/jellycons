@@ -107,7 +107,7 @@ dialog{border:0;border-radius:var(--r3);padding:0;width:min(920px,calc(100vw - 2
  .lhead input{flex:1 1 100%}.three{grid-template-columns:1fr}.three>div{grid-template-columns:72px 1fr;gap:20px}
 }
 @media(max-width:640px){
- body{font-size:16px}:root{--head:56px}.top .wrap{gap:12px}.top nav{margin-inline:auto 0;gap:0}.top nav a{padding:0 10px}.logo{font-size:19px}.page-index~.foot .wrap{padding-bottom:32px}
+ body{font-size:16px}:root{--head:56px}.top .wrap{gap:8px}.top nav{margin-inline:auto 0;gap:0}.top nav a{padding:0 7px}.logo{font-size:18px;gap:6px;flex:none}.page-index~.foot .wrap{padding-bottom:32px}
  .kinds{grid-template-columns:repeat(3,1fr)}.kinds .all{grid-column:auto}.kinds a{padding:16px 4px 12px}.kinds jelly-object{margin-bottom:12px}
  .uses{grid-template-columns:1fr}.card{min-height:220px;padding:20px}.rate .card{gap:16px}
  .sheet{grid-template-columns:minmax(0,1fr)}.stage{padding:20px}.stage jelly-object{width:180px}.info{padding:20px;min-height:0}.info form{right:8px;top:8px}.info .code pre{height:132px}.info .row .btn{flex:1 1 130px;padding:0 12px}
