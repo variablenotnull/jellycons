@@ -1,0 +1,107 @@
+<div class="cols">
+  <div class="body">
+    <h1>Docs</h1>
+    <p class="meta"><span><code>{{npm}}</code></span><span>{{count}} objects</span><span>{{kb}} KB</span><span>no other libraries</span></p>
+    <p class="lead">Soft 3D objects as a normal HTML tag. They tilt, squash, stretch and wobble on any website.</p>
+    <p>Which objects fit my site? <a id="ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
+    <div class="shelf" id="shelf"></div>
+    <div class="try"><label for="tryname">Try a name</label><input id="tryname" value="Rocket" autocomplete="off" list="names"><datalist id="names"></datalist></div>
+    <p id="trynote" role="status"></p>
+    <div class="demo"><jelly-object id="trydemo" name="Rocket" size="150"></jelly-object></div>
+    <div class="code"><pre><code id="trycode"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="install" data-group="Getting started">Installation</h2>
+    <p>With npm, for React, Vue and other projects:</p>
+    <div class="code"><pre><code data-code="npm"></code></pre><button type="button">Copy</button></div>
+    <p>Without npm, add this line once before the end of your page:</p>
+    <div class="code"><pre><code data-code="script"></code></pre><button type="button">Copy</button></div>
+    <p>To host it yourself, keep <code>jelly.js</code> and <code>flags.webp</code> in the same folder.</p>
+
+    <h2 id="usage" data-group="Getting started">Usage</h2>
+    <p>Write the name of any object from the <a href="library.html">library</a>. Country names and two-letter codes work too.</p>
+    <div class="code"><pre><code data-code="usage"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="options" data-group="Customization">Options</h2>
+    <h3>Size <small>default 120</small></h3>
+    <p>Width and height in pixels. Keep detailed objects at 64 or larger.</p>
+    <div class="code"><pre><code data-code="size"></code></pre><button type="button">Copy</button></div><div class="demo left" id="sizedemo"></div>
+    <h3>Look <small>default "original"</small></h3>
+    <p>Seven materials. <code>original</code> keeps the object's own colors, and <code>one</code> turns it into shades of a single color.</p>
+    <div class="code"><pre><code data-code="look"></code></pre><button type="button">Copy</button></div><div class="demo left" id="lookdemo"></div>
+    <h3>Colors <small>optional</small></h3>
+    <p>Use <code>color</code>, <code>color2</code> and <code>light</code> with any look except <code>original</code>.</p>
+    <div class="code"><pre><code data-code="color"></code></pre><button type="button">Copy</button></div><div class="demo left" id="colordemo"></div>
+    <h3>Flag shape <small>default "waving"</small></h3>
+    <p>197 countries in four shapes. Round and heart cut off the corners of a flag.</p>
+    <div class="code"><pre><code data-code="shape"></code></pre><button type="button">Copy</button></div><div class="demo left" id="shapedemo"></div>
+    <h3>Feel <small>optional</small></h3>
+    <p>Move the sliders, then press and pull the donut.</p>
+    <div class="demo feel"><jelly-object id="feeldemo" name="Donut" size="190"></jelly-object>
+      <div><label>Softness <input type="range" id="softness" min="0" max="1" step="0.05" value="0.6"></label><label>Bounce <input type="range" id="bounce" min="0" max="1" step="0.05" value="0.7"></label><label>Stretch <input type="range" id="stretch" min="0" max="1.6" step="0.05" value="1"></label><label>Tilt <input type="range" id="tilt" min="0" max="2" step="0.1" value="1"></label></div></div>
+    <div class="code"><pre><code id="feelcode"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="interactions" data-group="Customization">Interactions</h2>
+    <h3>Motion</h3>
+    <p>Objects react to touch by default. Add <code>float</code> for a slow drift, <code>sound</code> for a soft pop, or <code>still</code> to switch everything off.</p>
+    <div class="code"><pre><code data-code="motion"></code></pre><button type="button">Copy</button></div><div class="demo left" id="motiondemo"></div>
+    <h3>React to a press</h3>
+    <p>Each object sends a <code>jelly-press</code> event when someone taps it. Pulling it doesn't count as a tap.</p>
+    <div class="demo"><jelly-object id="eventdemo" name="Bell" size="130"></jelly-object><output id="eventout">Press the bell</output></div>
+    <div class="code"><pre><code data-code="event"></code></pre><button type="button">Copy</button></div>
+    <h3>Squash it from your code</h3>
+    <p>Call <code>press()</code> with a strength from 0 to 1.</p>
+    <div class="code"><pre><code data-code="press"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="avatars" data-group="Build with it">Avatars from a name</h2>
+    <p>Give it <code>seed</code> instead of a name, such as a username or email. The same text always gets the same object, so nobody's avatar changes when your team grows. Two people can share an object.</p>
+    <div class="team"><header><span>Design team</span><div class="seg" id="from" role="group" aria-label="Choose avatars from"></div></header><ul id="people"></ul><form id="addform"><input id="addname" placeholder="Add a person" aria-label="Name of the person to add" autocomplete="off"><button>Add</button></form></div>
+    <div class="code"><pre><code id="seedcode"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="reactions-h" data-group="Build with it">Reaction buttons</h2>
+    <p>Put a <code>still</code> object inside your own button and squash it on click.</p>
+    <div class="demo"><div class="react" id="reactions"></div></div>
+    <div class="code"><pre><code data-code="reactions"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="all" data-group="Reference">All options</h2>
+    <div class="tbl"><table><thead><tr><th>Option</th><th>Values</th><th>What it does</th></tr></thead><tbody id="opts"></tbody></table></div>
+
+    <h2 id="files" data-group="Reference">Files</h2>
+    <ul class="files">
+      <li><i data-icon="Lightning"></i><div><b>jelly.js</b><span>The tag and all objects except flag pictures</span></div><em>{{kb}} KB</em></li>
+      <li><i data-icon="Flag"></i><div><b>flags.webp</b><span>All flags. Only loads when a page shows one</span></div><em>500 KB</em></li>
+      <li><i data-icon="Puzzle"></i><div><b><a href="JellyObject.tsx" download>JellyObject.tsx</a></b><span>A component for Framer</span></div><em>Framer</em></li>
+      <li><i data-icon="Robot"></i><div><b><a href="llms.txt">llms.txt</a></b><span>Short instructions for AI tools</span></div><em>text</em></li>
+    </ul>
+
+    <h2 id="react" data-group="Reference">React, Vue and others</h2>
+    <p>React has its own component, with types included. It works in React 18 and newer.</p>
+    <div class="code"><pre><code data-code="react"></code></pre><button type="button">Copy</button></div>
+    <p>In Vue, Svelte, Astro and others, import the package once and use the tag:</p>
+    <div class="code"><pre><code data-code="vue"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="framer" data-group="Reference">Framer</h2>
+    <p>Create a new code file and paste in the <a href="JellyObject.tsx" download>Framer component</a>. Every option shows up in the side panel.</p>
+
+    <h2 id="csp" data-group="Reference">Strict security rules</h2>
+    <p>If your site uses a Content Security Policy, allow these two things. No inline styles or scripts are needed. If you use the npm package with flags, also add <code>data:</code> to <code>img-src</code>.</p>
+    <div class="code"><pre><code data-code="csp"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="js" data-group="Reference">JavaScript and PNG</h2>
+    <p>Turn any object into a picture, for example for emails or share images. With the script tag, the same functions are on <code>window.Jelly</code>.</p>
+    <div class="code"><pre><code data-code="picture"></code></pre><button type="button">Copy</button></div>
+    <p>Find objects by name or group:</p>
+    <div class="code"><pre><code data-code="names"></code></pre><button type="button">Copy</button></div>
+
+    <h2 id="faq" data-group="Reference">FAQ</h2>
+    <div class="faq">
+      <details><summary>Will it slow down my site?</summary><p>All objects share one 3D canvas, and only the ones that move are drawn again. Use a few per screen, not fifty. For tiny icons, save a PNG from the library instead.</p></details>
+      <details><summary>Does it work without React?</summary><p>Yes. It's a normal HTML tag, so it works on a plain page with no build step.</p></details>
+      <details><summary>Does it work with Next.js?</summary><p>Yes. The package is safe to import on the server, and the objects appear in the browser. Set a size, so the page doesn't jump.</p></details>
+      <details><summary>Can people use it with a keyboard?</summary><p>Yes. Objects can be focused and pressed with Enter or Space, and each has a label for screen readers. Add <code>still</code> when an object is only decoration.</p></details>
+      <details><summary>What about visitors who want less motion?</summary><p>Floating and moving art stop when their device asks for less motion.</p></details>
+      <details><summary>What if a device has no 3D support?</summary><p>The object's name appears as text, so nothing is lost.</p></details>
+      <details><summary>Where do the flags come from?</summary><p>From flag-icons, an open source set with the MIT license.</p></details>
+    </div>
+  </div>
+  <nav class="toc" aria-label="On this page"><div id="toc"></div></nav>
+</div>

@@ -1,0 +1,27 @@
+<div class="cols">
+  <div class="body">
+    <h1>Library</h1>
+    <p class="lead">{{count}} objects in <span id="ngroups">14</span> groups. Press any of them to play. Use the name below to get the code.</p>
+    <input id="find" type="search" placeholder="Search objects or countries" aria-label="Search objects or countries" autocomplete="off">
+    <div id="groups"><noscript>Please turn on JavaScript to see the objects.</noscript></div>
+    <p id="none" hidden></p>
+  </div>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div id="toc"></div></nav>
+</div>
+<div class="dock" role="toolbar" aria-label="Style">
+  <div id="looks"></div>
+  <div id="sets" hidden></div>
+  <div id="cuts" hidden></div>
+  <button id="dice" type="button" aria-label="Surprise me with a random style"><jelly-object name="Dice" size="40" still shadow="0.4"></jelly-object></button>
+</div>
+<dialog id="sheet" aria-labelledby="sname">
+  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
+  <div class="stage"><jelly-object id="big" sound></jelly-object></div>
+  <div class="info">
+    <h2 id="sname"></h2><p id="sgroup"></p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="code"><pre><code id="scode"></code></pre><button type="button" id="scopy">Copy</button></div>
+    <p id="snote"></p>
+    <div class="row"><button type="button" class="btn" id="png">Download PNG</button><button type="button" class="btn ghost" id="img">Copy image</button></div>
+  </div>
+</dialog>

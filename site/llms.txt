@@ -1,0 +1,10 @@
+# {{name}}
+{{count}} soft 3D jelly icons, emojis and country flags for any website, as one HTML tag.
+
+Setup with npm: npm i {{npm}}, then import { Jelly } from "{{npm}}/react" in React, or import "{{npm}}" and use the tag elsewhere.
+Setup without npm: add <script src="YOUR-DOMAIN/jelly.js" defer></script> once.
+Use: <jelly-object name="Star" size="120"></jelly-object>
+Options: name, size (px), look (original, one, beam, contour, marble, prism, smoke), color, color2, light, shape (flags only: waving, round, heart, block), softness 0-1, bounce 0-1, stretch 0-1.6, tilt 0-2, shadow 0-2, float, still, sound, label.
+Avatars: use seed="any text" from="Animals" instead of name. The same text always gives the same object.
+Flags: use a country name or a two-letter code as the name.
+Event: jelly-press, with event.detail.name.

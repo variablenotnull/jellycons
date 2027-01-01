@@ -1,0 +1,27 @@
+<section class="sup">
+  <div>
+    <h1>Keep {{name}} wobbling.</h1>
+    <p class="lead">{{name}} is made by one designer, {{maker}}. Your support helps pay for hosting and for time to draw new objects.</p>
+    <div class="row"><a class="btn" data-link="coffee">Buy me a coffee</a><a class="btn ghost" href="#brands">Sponsor as a brand</a></div>
+  </div>
+  <div class="cup"><jelly-object id="cup" name="Coffee" sound label="A jelly coffee cup. Press it."></jelly-object><p id="sips" role="status">Press the cup</p></div>
+</section>
+
+<section class="wide" id="brands">
+  <h2>Sponsor a group</h2>
+  <p>Put your brand next to one group in the library. Each group has one sponsor at a time. Choose a group and type your brand to see how it looks.</p>
+  <div class="spot">
+    <div class="pickers"><div class="seg" id="sgroups" role="group" aria-label="Choose a group"></div>
+      <div class="try"><label for="brand">Your brand</label><input id="brand" maxlength="28" placeholder="Your brand" autocomplete="off"></div></div>
+    <div class="mock" aria-label="Example of a sponsored group"><div class="mh"><b id="mname"></b> <small id="mcount"></small><span class="by">Sponsored by <strong id="mbrand">Your brand</strong></span></div><div id="mitems"></div><small class="eg">Example</small></div>
+  </div>
+  <div class="row"><a class="btn" data-link="sponsor">Ask for this spot</a></div>
+</section>
+
+<section class="wide three">
+  <div><jelly-object name="Palette" size="84" shadow="0.5"></jelly-object><h3>Order your own pack</h3><p>Your logo, product or mascot, drawn as jelly objects for your website.</p><a data-link="email">Ask about a pack</a></div>
+  <div><jelly-object name="Star" size="84" shadow="0.5"></jelly-object><h3>Star it on GitHub</h3><p>Costs nothing and helps other people find it.</p><a data-link="github">Open GitHub</a></div>
+  <div><jelly-object name="Send" size="84" shadow="0.5"></jelly-object><h3>Show what you made</h3><p>Used an object on your site? Send the link and it can be featured here.</p><a data-link="email">Send a link</a></div>
+</section>
+
+<section class="wide" id="wall"><h2>Sponsors</h2><p class="empty">No sponsors yet. The first one goes here.</p></section>
