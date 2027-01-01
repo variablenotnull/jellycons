@@ -56,33 +56,13 @@ const swatch = (c: string[]) => { const d = document.createElement("i"); d.style
 
 // ---------- home ----------
 if (page === "index") {
+    const star = $("#star"), picks = ["Star", "HeartEyes", "Donut", "Rocket", "Cactus", "Panda", "Gamepad", "Strawberry", "Ghost", "Car", "Flower", "Basketball"]
+    let at = 0, rest = 0
+    const next = () => { at = (at + 1) % picks.length; star.setAttribute("name", picks[at]); (star as El).press?.(0.5); clearTimeout(rest); if (!calm) rest = window.setTimeout(next, 3600) }
+    if (!calm) rest = window.setTimeout(next, 3600)
+    star.addEventListener("jelly-press", next)
+    $("#cmd").onclick = () => copy("npm i " + NPM)
     pile()
-    // the install command in the visitor's own package manager
-    const PM: [string, string][] = [["npm", "npm i "], ["pnpm", "pnpm add "], ["yarn", "yarn add "], ["bun", "bun add "]], cmd = $("#cmd"), line = cmd.querySelector("code")!
-    const choose = (i: number) => { line.textContent = PM[i][1] + NPM; cmd.setAttribute("aria-label", "Copy " + line.textContent); document.querySelectorAll(".pm button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i))) }
-    PM.forEach(([t], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => choose(i); $(".pm").append(b) })
-    choose(0); cmd.onclick = () => copy(line.textContent!)
-    // groups
-    const FACE: Record<string, string> = { Essentials: "Bell", Tech: "Headphones", Actions: "Like", Nature: "Cactus", Animals: "Fox", Fruits: "Strawberry", Food: "Burger", Travel: "AirBalloon", Objects: "Palette", Faces: "Wink", Emoji: "Pumpkin", Sports: "BoxingGlove", Hearts: "FireHeart", Flags: "Canada" }
-    for (const g of J.groups) { const a = document.createElement("a"), n = document.createElement("small"); a.href = "library.html#" + g.toLowerCase(); n.textContent = String(J.list(g).length); a.append(make(J.find(FACE[g] || J.list(g)[0]), { still: "", shadow: "0.4", tabindex: "-1" }), g, n); $("#kinds").append(a) }
-    const all = document.createElement("a"); all.className = "all"; all.href = "library.html"; all.textContent = "See everything"; $("#kinds").append(all)
-    // rating
-    const SAY: [string, string][] = [["Angry", "Sorry to hear that"], ["Sad", "We can do better"], ["Neutral", "Thanks for being honest"], ["Smile", "Glad you liked it"], ["HeartEyes", "Come back soon"]]
-    for (const [n, t] of SAY) { const b = document.createElement("button"), o = make(n, { still: "", shadow: "0.4" }); b.type = "button"; b.setAttribute("aria-label", J.title(n)); b.setAttribute("aria-pressed", "false"); b.append(o); b.onclick = () => { document.querySelectorAll("#faces button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); $("#felt").textContent = t; o.press?.(0.6) }; $("#faces").append(b) }
-    reactions([["Like", 12], ["Heart", 8], ["Popper", 3]])
-    // materials
-    const ABOUT: Record<string, string> = { original: "As drawn", one: "Shades of one color", beam: "A band of light", contour: "Map lines", marble: "Stone pattern", prism: "Cut glass", smoke: "Slow haze" }
-    let look = "marble", set = 1
-    const show = () => {
-        const c = SETS[set], o: Record<string, string> = {}; if (look !== "original") { o.look = look; o.color = c[0]; if (look !== "one") { o.color2 = c[1]; o.light = c[2] } }
-        for (const k of ["look", "color", "color2", "light"]) o[k] ? $("#mbig").setAttribute(k, o[k]) : $("#mbig").removeAttribute(k)
-        $("#mcode").innerHTML = paint(`<jelly-object name="${J.title("PuffyHeart")}"${look === "original" ? "" : ` look="${look}"`}${o.color ? ["color", "color2", "light"].filter((k) => o[k]).map((k) => `\n  ${k}="${o[k]}"`).join("") : ""}></jelly-object>`)
-        document.querySelectorAll<HTMLElement>("#mlooks button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === look))); document.querySelectorAll("#mcolors button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === set && look !== "original"))); $("#mcolors").toggleAttribute("data-off", look === "original")
-    }
-    for (const l of J.looks) { const b = document.createElement("button"), t = document.createElement("span"); b.type = "button"; b.dataset.look = l; t.textContent = ABOUT[l]; b.append(LOOK[l], t); b.onclick = () => { look = l; show() }; $("#mlooks").append(b) }
-    SETS.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", SETNAMES[i]); b.title = SETNAMES[i]; b.append(swatch(c)); b.onclick = () => { set = i; if (look === "original") look = "one"; show() }; $("#mcolors").append(b) })
-    show()
-    $(".mside .code button").onclick = () => copy($("#mcode").textContent!)
 }
 function reactions(list: [string, number][]) {
     for (const [n, c] of list) {
@@ -96,7 +76,7 @@ function pile() {
     const box = $("#pile"), names = ["Smile", "PuffyHeart", "Star", "Melon", "SoccerBall", "Panda", "Cactus", "Mail", "Cool", "Donut", "Rocket", "Fox", "Camera", "Cherry", "ca", "Flower", "Gamepad", "Skull", "Car", "Kiwi", "FireHeart", "Cloud", "in", "Basketball", "Frog", "Diamond", "Burger", "Robot", "jp", "Headphones", "Strawberry", "Bell", "Octopus", "br", "Sunflower", "Pumpkin", "HeartEyes", "EightBall", "Butterfly", "Avocado", "Lemon", "Lightning", "Penguin"].filter((n) => J.find(n) !== "Star" || n === "Star")
     interface Body { e: El; x: number; y: number; vx: number; vy: number; a: number; w: number; r: number; size: number; sq: number; sv: number; dir: number; held: boolean }
     let W = box.clientWidth, H = box.clientHeight, all: Body[] = [], raf = 0, last = 0, quiet = 0
-    const unit = () => Math.max(78, Math.min(140, Math.sqrt(W * H) * 0.19)), count = () => Math.round(Math.max(10, Math.min(names.length, (W * H * 0.62) / (unit() * unit() * 0.58))))
+    const count = () => Math.round(Math.max(H > W && W > 600 ? 32 : 24, Math.min(names.length, W / 38))), unit = () => Math.max(76, Math.min(122, Math.max(W * 0.082, Math.min(W * 0.16, H * 0.1))))
     const build = () => {
         box.textContent = ""; all = []
         const n = count(), base = unit()

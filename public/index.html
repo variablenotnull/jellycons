@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>{const h=document.documentElement;h.dataset.npm="jellycons";let t;try{t=localStorage.getItem('theme')}catch{}t=t||h.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');h.dataset.mode=t==='dark'?'dark':'light'}</script>
-<link rel="stylesheet" href="site.css?v=fc36bd17">
+<link rel="stylesheet" href="site.css?v=83f5eb2f">
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,40 +24,15 @@
   </div>
 </header>
 <main id="main" class="page-index">
-<section class="hero wrap">
-  <div class="say">
-    <h1>Icons you can't stop squishing</h1>
-    <p>561 soft 3D icons, emojis and flags that squash and wobble when someone touches them. One HTML tag, any website.</p>
+<section class="hero">
+  <h1><span>Icons you can't</span> <span>stop <jelly-object id="star" name="Star" label="A jelly object that changes when you press it" quiet></jelly-object> squishing</span></h1>
+  <p>561 soft 3D icons, emojis and flags for any website</p>
+  <div class="cta">
     <a class="btn" href="library.html">Browse the library</a>
-    <div class="get">
-      <div class="pm" role="group" aria-label="Package manager"></div>
-      <button type="button" id="cmd"><code></code><span>Copy</span></button>
-    </div>
-  </div>
-  <div class="tray"><div id="pile" aria-label="A tray of jelly objects"></div><p>Grab one and throw it</p></div>
-</section>
-
-<section class="wrap band">
-  <div class="head"><h2>Something for most pages</h2><p>14 groups in one style, so they look right next to each other.</p></div>
-  <div id="kinds" class="kinds"></div>
-</section>
-
-<section class="wrap band">
-  <div class="head"><h2>Good in small moments</h2><p>A rating, a reaction, an empty inbox. These are live, so try them.</p></div>
-  <div class="uses">
-    <figure class="rate"><div class="card"><b id="ask-stay">How was your stay?</b><div id="faces" role="group" aria-labelledby="ask-stay"></div><small id="felt" role="status">Pick a face</small></div><figcaption>Ratings</figcaption></figure>
-    <figure><div class="card empty-box"><jelly-object name="Mail" size="112" label="Mail"></jelly-object><b>You're all caught up</b><small>New messages will show up here</small></div><figcaption>Empty screens</figcaption></figure>
-    <figure class="chat"><div class="card"><div class="msg"><jelly-object seed="Mia Park" from="Animals" size="44" still shadow="0.3"></jelly-object><div><b>Mia Park</b><p>The new packaging is back from the printer. The green came out perfect.</p></div></div><div class="react" id="reactions"></div></div><figcaption>Reactions and avatars</figcaption></figure>
+    <button type="button" id="cmd" aria-label="Copy npm i jellycons"><code>npm i jellycons</code><span>Copy</span></button>
   </div>
 </section>
-
-<section class="wrap band">
-  <div class="head"><h2>One drawing, seven materials</h2><p>Keep the original colors or use your own.</p></div>
-  <div class="mat">
-    <div class="mstage"><jelly-object id="mbig" name="PuffyHeart" label="A jelly heart in the chosen material"></jelly-object></div>
-    <div class="mside"><div id="mlooks" class="mlooks" role="group" aria-label="Material"></div><div id="mcolors" class="mcolors" role="group" aria-label="Colors"></div><div class="code"><pre><code id="mcode"></code></pre><button type="button">Copy</button></div></div>
-  </div>
-</section>
+<div id="pile" aria-label="A pile of jelly objects. Grab one and throw it."></div>
 
 </main>
 <footer class="foot">
@@ -69,6 +44,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="jelly.js?v=bca9fc71"></script>
-<script src="site.js?v=b8858e0e"></script>
+<script src="site.js?v=5ce12783"></script>
 </body>
 </html>
